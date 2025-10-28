@@ -1,0 +1,3102 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>موقع تعليم أوامر لينكس | Linux Commands Learning Site</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #4a6fa5;
+            --secondary-color: #166088;
+            --text-color: #333;
+            --bg-color: #f5f5f5;
+            --card-bg: #fff;
+            --header-bg: #4a6fa5;
+            --footer-bg: #333;
+            --footer-text: #fff;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+            --category-bg: #e8f1f5;
+            --command-bg: #f8f9fa;
+            --command-border: #dee2e6;
+            --search-bg: #fff;
+            --search-border: #ddd;
+            --success-color: #28a745;
+            --tooltip-bg: #333;
+            --tooltip-text: #fff;
+        }
+
+        .dark-mode {
+            --primary-color: #6b8cbe;
+            --secondary-color: #7ba0cc;
+            --text-color: #f5f5f5;
+            --bg-color: #1a1a1a;
+            --card-bg: #2d2d2d;
+            --header-bg: #2d2d2d;
+            --footer-bg: #1a1a1a;
+            --footer-text: #f5f5f5;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.4);
+            --category-bg: #2a3b4c;
+            --command-bg: #3a4b5c;
+            --command-border: #495664;
+            --search-bg: #3a3a3a;
+            --search-border: #555;
+            --success-color: #34ce57;
+            --tooltip-bg: #f5f5f5;
+            --tooltip-text: #333;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            transition: var(--transition);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        body[dir="rtl"] {
+            text-align: right;
+        }
+
+        body[dir="ltr"] {
+            text-align: left;
+        }
+
+        header {
+            background-color: var(--header-bg);
+            color: white;
+            padding: 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+        }
+
+        body[dir="rtl"] .logo i {
+            margin-left: 10px;
+        }
+
+        body[dir="ltr"] .logo i {
+            margin-right: 10px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        body[dir="rtl"] .nav-links li {
+            margin-left: 1.5rem;
+        }
+
+        body[dir="ltr"] .nav-links li {
+            margin-right: 1.5rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            color: #ffd166;
+        }
+
+        .theme-toggle, .language-toggle {
+            background: none;
+            border: none;
+            color: white;
+            cursor: pointer;
+            font-size: 1.2rem;
+            margin: 0 5px;
+            padding: 5px 10px;
+            border-radius: 4px;
+        }
+
+        .theme-toggle:hover, .language-toggle:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        .hero {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding: 2rem;
+            border-radius: 8px;
+            background-color: var(--card-bg);
+            box-shadow: var(--shadow);
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .video-tutorial {
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            padding: 2rem;
+            margin-bottom: 3rem;
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+
+        .video-tutorial h2 {
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        body[dir="rtl"] .video-tutorial h2 i {
+            margin-left: 10px;
+        }
+
+        body[dir="ltr"] .video-tutorial h2 i {
+            margin-right: 10px;
+        }
+
+        .youtube-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #ff0000;
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            margin: 1.5rem 0;
+            box-shadow: 0 4px 10px rgba(255, 0, 0, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .youtube-link:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 15px rgba(255, 0, 0, 0.4);
+            background-color: #cc0000;
+        }
+
+        .youtube-link i {
+            font-size: 1.5rem;
+            margin-left: 10px;
+        }
+
+        body[dir="ltr"] .youtube-link i {
+            margin-left: 0;
+            margin-right: 10px;
+        }
+
+        .video-description {
+            margin-top: 1.5rem;
+            text-align: center;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .video-description p {
+            margin-bottom: 1rem;
+        }
+
+        .categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .category {
+            background-color: var(--category-bg);
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            border-left: 5px solid var(--primary-color);
+        }
+
+        body[dir="ltr"] .category {
+            border-left: none;
+            border-right: 5px solid var(--primary-color);
+        }
+
+        .category:hover {
+            transform: translateY(-5px);
+        }
+
+        .category h3 {
+            display: flex;
+            align-items: center;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        body[dir="rtl"] .category h3 i {
+            margin-left: 10px;
+        }
+
+        body[dir="ltr"] .category h3 i {
+            margin-right: 10px;
+        }
+
+        .search-container {
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow);
+        }
+
+        .search-box {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .search-box input {
+            flex: 1;
+            padding: 0.8rem 1rem;
+            border: 1px solid var(--search-border);
+            border-radius: 4px;
+            font-family: inherit;
+            background-color: var(--search-bg);
+            color: var(--text-color);
+        }
+
+        .search-filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .filter-group {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .filter-group label {
+            font-weight: 500;
+        }
+
+        .filter-group select {
+            padding: 0.5rem;
+            border: 1px solid var(--search-border);
+            border-radius: 4px;
+            background-color: var(--search-bg);
+            color: var(--text-color);
+        }
+
+        .search-results {
+            font-weight: 500;
+            color: var(--primary-color);
+        }
+
+        .commands-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .command-card {
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+            border-top: 4px solid var(--primary-color);
+            transition: transform 0.3s ease;
+            position: relative;
+        }
+
+        .command-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .command-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+
+        .command-title {
+            color: var(--primary-color);
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .command-icon {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+        }
+
+        .command {
+            background-color: var(--command-bg);
+            border: 1px solid var(--command-border);
+            padding: 0.8rem;
+            border-radius: 4px;
+            font-family: monospace;
+            margin-bottom: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+            cursor: pointer;
+        }
+
+        body[dir="rtl"] .command {
+            direction: ltr;
+        }
+
+        .command-text {
+            overflow-x: auto;
+            white-space: nowrap;
+        }
+
+        .copy-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 0.3rem 0.6rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.8rem;
+        }
+
+        body[dir="rtl"] .copy-btn {
+            margin-right: 0.5rem;
+        }
+
+        body[dir="ltr"] .copy-btn {
+            margin-left: 0.5rem;
+        }
+
+        .copy-btn:hover {
+            background-color: var(--secondary-color);
+        }
+
+        .copy-btn.copied {
+            background-color: var(--success-color);
+        }
+
+        .command-desc {
+            color: var(--text-color);
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        /* تلميحات الأوامر */
+        .command-tooltip {
+            position: absolute;
+            bottom: calc(100% + 10px);
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--tooltip-bg);
+            color: var(--tooltip-text);
+            padding: 8px 12px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            white-space: nowrap;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s, visibility 0.3s;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            pointer-events: none;
+        }
+
+        .command-tooltip::after {
+            content: '';
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            border-width: 5px;
+            border-style: solid;
+            border-color: var(--tooltip-bg) transparent transparent transparent;
+        }
+
+        .command:hover .command-tooltip {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .command-usage {
+            margin-top: 1rem;
+            padding: 0.8rem;
+            background-color: var(--command-bg);
+            border-radius: 4px;
+            border: 1px solid var(--command-border);
+            font-size: 0.9rem;
+            display: none;
+        }
+
+        .command-usage.show {
+            display: block;
+        }
+
+        .command-usage strong {
+            color: var(--primary-color);
+        }
+
+        .about, .contact {
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            padding: 2rem;
+            margin-bottom: 3rem;
+            box-shadow: var(--shadow);
+        }
+
+        .about h2, .contact h2 {
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+        }
+
+        body[dir="rtl"] .about h2 i, body[dir="rtl"] .contact h2 i {
+            margin-left: 10px;
+        }
+
+        body[dir="ltr"] .about h2 i, body[dir="ltr"] .contact h2 i {
+            margin-right: 10px;
+        }
+
+        .contact-form {
+            display: grid;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .form-group input, .form-group textarea {
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-family: inherit;
+            background-color: var(--search-bg);
+            color: var(--text-color);
+            border: 1px solid var(--search-border);
+        }
+
+        .submit-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            justify-self: start;
+        }
+
+        .submit-btn:hover {
+            background-color: var(--secondary-color);
+        }
+
+        footer {
+            background-color: var(--footer-bg);
+            color: var(--footer-text);
+            padding: 2rem 1rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .footer-content p {
+            margin: 0.5rem 0;
+        }
+
+        .back-to-top {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: var(--primary-color);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s, visibility 0.3s;
+            z-index: 99;
+        }
+
+        .back-to-top.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            background-color: var(--secondary-color);
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 2rem;
+            grid-column: 1 / -1;
+            color: var(--text-color);
+        }
+
+        .category-title {
+            color: var(--primary-color);
+            margin: 2rem 0 1rem 0;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--primary-color);
+            display: flex;
+            align-items: center;
+            grid-column: 1 / -1;
+        }
+
+        body[dir="rtl"] .category-title i {
+            margin-left: 10px;
+        }
+
+        body[dir="ltr"] .category-title i {
+            margin-right: 10px;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 2rem;
+            grid-column: 1 / -1;
+            color: var(--primary-color);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .nav-links {
+                position: fixed;
+                top: 64px;
+                right: 0;
+                background-color: var(--header-bg);
+                width: 100%;
+                flex-direction: column;
+                padding: 1rem;
+                gap: 1rem;
+                transform: translateY(-100%);
+                opacity: 0;
+                visibility: hidden;
+                transition: all 0.3s ease;
+            }
+            
+            .nav-links.active {
+                transform: translateY(0);
+                opacity: 1;
+                visibility: visible;
+            }
+            
+            body[dir="rtl"] .nav-links li {
+                margin-left: 0;
+            }
+            
+            body[dir="ltr"] .nav-links li {
+                margin-right: 0;
+            }
+            
+            .categories, .commands-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .search-box {
+                flex-direction: column;
+            }
+            
+            .search-filters {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .category-title {
+                font-size: 1.2rem;
+            }
+            
+            .command-tooltip {
+                display: none; /* إخفاء التلميحات على الهواتف */
+            }
+        }
+    </style>
+</head>
+<body dir="rtl">
+    <header>
+        <nav>
+            <div class="logo">
+                <i class="fab fa-linux"></i>
+                <span data-translate="site_title">أوامر لينكس</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home" data-translate="nav_home">الرئيسية</a></li>
+                <li><a href="#tutorial" data-translate="nav_tutorial">فيديو تعليمي</a></li>
+                <li><a href="#commands" data-translate="nav_commands">الأوامر</a></li>
+                <li><a href="#about" data-translate="nav_about">عن الموقع</a></li>
+                <li><a href="#contact" data-translate="nav_contact">اتصل بي</a></li>
+            </ul>
+            <div>
+                <button class="language-toggle" id="languageToggle">
+                    <i class="fas fa-globe"></i> <span data-translate="language">English</span>
+                </button>
+                <button class="theme-toggle" id="themeToggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container">
+        <section class="hero" id="home">
+            <h1 data-translate="hero_title">مرحباً بك في موقع تعلم أوامر لينكس</h1>
+            <p data-translate="hero_description">هذا الموقع يهدف إلى مساعدتك في تعلم واستخدام أوامر لينكس بشكل فعال وسهل. يمكنك تصفح الأوامر حسب التصنيفات ونسخها بنقرة واحدة.</p>
+        </section>
+
+        <section class="video-tutorial" id="tutorial">
+            <h2><i class="fab fa-youtube"></i> <span data-translate="tutorial_title">فيديو تعليمي: تثبيت أوبنتو على المحاكي</span></h2>
+            
+            <a href="https://youtu.be/Hva8lsV2nTk?si=bkmbQWLrOqEi-OKg" class="youtube-link" target="_blank">
+                <span data-translate="watch_video">مشاهدة الفيديو</span>
+                <i class="fab fa-youtube"></i>
+            </a>
+            
+            <div class="video-description">
+                <p data-translate="tutorial_desc1">في هذا الفيديو التعليمي، سنتعلم كيفية تثبيت نظام أوبنتو لينكس على محاكي VirtualBox خطوة بخطوة.</p>
+                <p data-translate="tutorial_desc2">سيغطي الفيديو تحميل وتثبيت VirtualBox، إنشاء آلة افتراضية جديدة، تثبيت أوبنتو، وتكوين النظام الأساسي.</p>
+            </div>
+        </section>
+
+        <section class="categories">
+            <div class="category" data-category="files">
+                <h3><i class="fas fa-folder"></i> <span data-translate="category_files">إدارة الملفات والدلائل</span></h3>
+                <p data-translate="category_files_desc">30 أمراً لإدارة الملفات والمجلدات في نظام لينكس</p>
+            </div>
+            <div class="category" data-category="content">
+                <h3><i class="fas fa-file-alt"></i> <span data-translate="category_content">عرض محتوى الملفات</span></h3>
+                <p data-translate="category_content_desc">30 أمراً لعرض ومعالجة محتويات الملفات النصية</p>
+            </div>
+            <div class="category" data-category="users">
+                <h3><i class="fas fa-users"></i> <span data-translate="category_users">إدارة المستخدمين والصلاحيات</span></h3>
+                <p data-translate="category_users_desc">30 أمراً لإدارة المستخدمين والمجموعات والصلاحيات</p>
+            </div>
+            <div class="category" data-category="processes">
+                <h3><i class="fas fa-tasks"></i> <span data-translate="category_processes">إدارة العمليات</span></h3>
+                <p data-translate="category_processes_desc">30 أمراً للتحكم في العمليات وتتبعها</p>
+            </div>
+            <div class="category" data-category="system">
+                <h3><i class="fas fa-server"></i> <span data-translate="category_system">إدارة النظام والخدمات</span></h3>
+                <p data-translate="category_system_desc">30 أمراً لإدارة النظام والخدمات والتشغيل</p>
+            </div>
+            <div class="category" data-category="network">
+                <h3><i class="fas fa-network-wired"></i> <span data-translate="category_network">أوامر الشبكات</span></h3>
+                <p data-translate="category_network_desc">30 أمراً لإدارة الشبكات وفحص الاتصالات</p>
+            </div>
+            <div class="category" data-category="search">
+                <h3><i class="fas fa-search"></i> <span data-translate="category_search">أوامر البحث والفحص</span></h3>
+                <p data-translate="category_search_desc">30 أمراً للبحث عن الملفات والمحتوى داخل النظام</p>
+            </div>
+            <div class="category" data-category="compression">
+                <h3><i class="fas fa-file-archive"></i> <span data-translate="category_compression">الضغط والأرشفة</span></h3>
+                <p data-translate="category_compression_desc">30 أمراً لضغط الملفات وفك ضغطها</p>
+            </div>
+            <div class="category" data-category="packages">
+                <h3><i class="fas fa-cube"></i> <span data-translate="category_packages">إدارة الحزم</span></h3>
+                <p data-translate="category_packages_desc">30 أمراً لإدارة الحزم والتحديثات في لينكس</p>
+            </div>
+            <div class="category" data-category="misc">
+                <h3><i class="fas fa-star"></i> <span data-translate="category_misc">أوامر متنوعة</span></h3>
+                <p data-translate="category_misc_desc">30 أمراً مفيدة متنوعة لا تنتمي للفئات الأخرى</p>
+            </div>
+        </section>
+
+        <section id="commands">
+            <div class="search-container">
+                <div class="search-box">
+                    <input type="text" id="commandSearch" placeholder="ابحث عن أمر أو شرح..." data-translate="search_placeholder">
+                    <button class="submit-btn" id="searchBtn" data-translate="search_button">بحث</button>
+                </div>
+                <div class="search-filters">
+                    <div class="filter-group">
+                        <label for="categoryFilter" data-translate="category_filter">التصنيف:</label>
+                        <select id="categoryFilter">
+                            <option value="all" data-translate="all_categories">جميع التصنيفات</option>
+                            <option value="files" data-translate="category_files">إدارة الملفات والدلائل</option>
+                            <option value="content" data-translate="category_content">عرض محتوى الملفات</option>
+                            <option value="users" data-translate="category_users">إدارة المستخدمين والصلاحيات</option>
+                            <option value="processes" data-translate="category_processes">إدارة العمليات</option>
+                            <option value="system" data-translate="category_system">إدارة النظام والخدمات</option>
+                            <option value="network" data-translate="category_network">أوامر الشبكات</option>
+                            <option value="search" data-translate="category_search">أوامر البحث والفحص</option>
+                            <option value="compression" data-translate="category_compression">الضغط والأرشفة</option>
+                            <option value="packages" data-translate="category_packages">إدارة الحزم</option>
+                            <option value="misc" data-translate="category_misc">أوامر متنوعة</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="sortFilter" data-translate="sort_filter">ترتيب حسب:</label>
+                        <select id="sortFilter">
+                            <option value="name" data-translate="sort_name">اسم الأمر</option>
+                            <option value="category" data-translate="sort_category">التصنيف</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="search-results" id="searchResults" data-translate="all_commands">عرض جميع الأوامر (300 أمر)</div>
+            </div>
+
+            <div class="commands-container" id="commandsContainer">
+                <div class="loading" data-translate="loading_commands">جاري تحميل الأوامر...</div>
+            </div>
+        </section>
+
+        <section class="about" id="about">
+            <h2><i class="fas fa-info-circle"></i> <span data-translate="about_title">عن الموقع</span></h2>
+            <p data-translate="about_p1">هذا الموقع تم إنشاؤه بهدف تسهيل عملية تعلم أوامر لينكس للمبتدئين والمحترفين على حد سواء. يحتوي الموقع على مجموعة شاملة من الأوامر المصنفة حسب الوظيفة، مع إمكانية نسخ الأمر بنقرة واحدة.</p>
+            <p data-translate="about_p2">يتميز الموقع بواجهة بسيطة وسهلة الاستخدام، مع دعم للوضع الليلي لتخفيف إجهاد العين أثناء التصفح ليلاً.</p>
+            <p data-translate="about_p3">نأمل أن يكون هذا الموقع مفيداً لك في رحلة تعلمك لنظام لينكس.</p>
+        </section>
+
+        <section class="contact" id="contact">
+            <h2><i class="fas fa-envelope"></i> <span data-translate="contact_title">اتصل بي</span></h2>
+            <p data-translate="contact_description">إذا كان لديك أي استفسارات أو مقترحات لتطوير الموقع، لا تتردد في التواصل معنا عبر البريد الإلكتروني :</p>
+            <p><strong>linux.tvtc@gmail.com</strong></p>
+            <form class="contact-form" id="contactForm">
+                <div class="form-group">
+                    <label for="name" data-translate="form_name">الاسم</label>
+                    <input type="text" id="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email" data-translate="form_email">البريد الإلكتروني</label>
+                    <input type="email" id="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="message" data-translate="form_message">الرسالة</label>
+                    <textarea id="message" rows="5" required></textarea>
+                </div>
+                <button type="submit" class="submit-btn" data-translate="form_submit">إرسال الرسالة</button>
+            </form>
+        </section>
+    </div>
+
+    <div class="back-to-top" id="backToTop">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <p data-translate="footer_copyright"> © 2025 موقع تعليم أوامر لينكس. جميع الحقوق محفوظة.</p>
+            <p data-translate="footer_purpose">تم إنشاء هذا الموقع بهدف تعليمي</p>
+            <p data-translate="footer_developers">مطورين الموقع</p>
+            <li>محمد هروبي</li>
+            <li>يحيى هروبي</li>
+            <li>حسين جعفري</li>
+            <li>شريف عبسي</li>
+            <li>حسين صنبع</li>
+            <p>الكلية التقنية بالعيدابي</p>
+        </div>
+    </footer>
+
+    <script>
+        // بيانات الترجمة
+        const translations = {
+            ar: {
+                // شريط التنقل
+                site_title: "أوامر لينكس",
+                nav_home: "الرئيسية",
+                nav_tutorial: "فيديو تعليمي",
+                nav_commands: "الأوامر",
+                nav_about: "عن الموقع",
+                nav_contact: "اتصل بي",
+                language: "English",
+                
+                // قسم البطل
+                hero_title: "مرحباً بك في موقع تعلم أوامر لينكس",
+                hero_description: "هذا الموقع يهدف إلى مساعدتك في تعلم واستخدام أوامر لينكس بشكل فعال وسهل. يمكنك تصفح الأوامر حسب التصنيفات ونسخها بنقرة واحدة.",
+                
+                // قسم الفيديو التعليمي
+                tutorial_title: "فيديو تعليمي: تثبيت أوبنتو على المحاكي",
+                watch_video: "مشاهدة الفيديو",
+                tutorial_desc1: "في هذا الفيديو التعليمي، سنتعلم كيفية تثبيت نظام أوبنتو لينكس على محاكي VirtualBox خطوة بخطوة.",
+                tutorial_desc2: "سيغطي الفيديو تحميل وتثبيت VirtualBox، إنشاء آلة افتراضية جديدة، تثبيت أوبنتو، وتكوين النظام الأساسي.",
+                
+                // التصنيفات
+                category_files: "إدارة الملفات والدلائل",
+                category_files_desc: "30 أمراً لإدارة الملفات والمجلدات في نظام لينكس",
+                category_content: "عرض محتوى الملفات",
+                category_content_desc: "30 أمراً لعرض ومعالجة محتويات الملفات النصية",
+                category_users: "إدارة المستخدمين والصلاحيات",
+                category_users_desc: "30 أمراً لإدارة المستخدمين والمجموعات والصلاحيات",
+                category_processes: "إدارة العمليات",
+                category_processes_desc: "30 أمراً للتحكم في العمليات وتتبعها",
+                category_system: "إدارة النظام والخدمات",
+                category_system_desc: "30 أمراً لإدارة النظام والخدمات والتشغيل",
+                category_network: "أوامر الشبكات",
+                category_network_desc: "30 أمراً لإدارة الشبكات وفحص الاتصالات",
+                category_search: "أوامر البحث والفحص",
+                category_search_desc: "30 أمراً للبحث عن الملفات والمحتوى داخل النظام",
+                category_compression: "الضغط والأرشفة",
+                category_compression_desc: "30 أمراً لضغط الملفات وفك ضغطها",
+                category_packages: "إدارة الحزم",
+                category_packages_desc: "30 أمراً لإدارة الحزم والتحديثات في لينكس",
+                category_misc: "أوامر متنوعة",
+                category_misc_desc: "30 أمراً مفيدة متنوعة لا تنتمي للفئات الأخرى",
+                
+                // البحث والتصفية
+                search_placeholder: "ابحث عن أمر أو شرح...",
+                search_button: "بحث",
+                category_filter: "التصنيف:",
+                all_categories: "جميع التصنيفات",
+                sort_filter: "ترتيب حسب:",
+                sort_name: "اسم الأمر",
+                sort_category: "التصنيف",
+                all_commands: "عرض جميع الأوامر (300 أمر)",
+                loading_commands: "جاري تحميل الأوامر...",
+                
+                // قسم عن الموقع
+                about_title: "عن الموقع",
+                about_p1: "هذا الموقع تم إنشاؤه بهدف تسهيل عملية تعلم أوامر لينكس للمبتدئين والمحترفين على حد سواء. يحتوي الموقع على مجموعة شاملة من الأوامر المصنفة حسب الوظيفة، مع إمكانية نسخ الأمر بنقرة واحدة.",
+                about_p2: "يتميز الموقع بواجهة بسيطة وسهلة الاستخدام، مع دعم للوضع الليلي لتخفيف إجهاد العين أثناء التصفح ليلاً.",
+                about_p3: "نأمل أن يكون هذا الموقع مفيداً لك في رحلة تعلمك لنظام لينكس.",
+                
+                // قسم الاتصال
+                contact_title: "اتصل بي",
+                contact_description: "إذا كان لديك أي استفسارات أو مقترحات لتطوير الموقع، لا تتردد في التواصل معنا عبر البريد الإلكتروني :",
+                form_name: "الاسم",
+                form_email: "البريد الإلكتروني",
+                form_message: "الرسالة",
+                form_submit: "إرسال الرسالة",
+                
+                // التذييل
+                footer_copyright: " © 2025 موقع تعليم أوامر لينكس. جميع الحقوق محفوظة.",
+                footer_purpose: "تم إنشاء هذا الموقع بهدف تعليمي",
+                footer_developers: "مطورين الموقع",
+                
+                // رسائل أخرى
+                no_results: "لم يتم العثور على أي أوامر تطابق بحثك.",
+                copied: "تم النسخ!",
+                copy: "نسخ",
+                view_all: "عرض",
+                commands_count: "أمر"
+            },
+            en: {
+                // Navigation
+                site_title: "Linux Commands",
+                nav_home: "Home",
+                nav_tutorial: "Video Tutorial",
+                nav_commands: "Commands",
+                nav_about: "About",
+                nav_contact: "Contact",
+                language: "العربية",
+                
+                // Hero section
+                hero_title: "Welcome to Linux Commands Learning Site",
+                hero_description: "This site aims to help you learn and use Linux commands effectively and easily. You can browse commands by categories and copy them with one click.",
+                
+                // Video Tutorial section
+                tutorial_title: "Tutorial Video: Installing Ubuntu on Emulator",
+                watch_video: "Watch Video",
+                tutorial_desc1: "In this tutorial video, we will learn how to install Ubuntu Linux on VirtualBox step by step.",
+                tutorial_desc2: "The video will cover downloading and installing VirtualBox, creating a new virtual machine, installing Ubuntu, and basic system configuration.",
+                
+                // Categories
+                category_files: "File and Directory Management",
+                category_files_desc: "30 commands for managing files and folders in Linux system",
+                category_content: "Viewing File Contents",
+                category_content_desc: "30 commands for viewing and processing text file contents",
+                category_users: "User and Permission Management",
+                category_users_desc: "30 commands for managing users, groups and permissions",
+                category_processes: "Process Management",
+                category_processes_desc: "30 commands for controlling and tracking processes",
+                category_system: "System and Services Management",
+                category_system_desc: "30 commands for managing system, services and boot",
+                category_network: "Network Commands",
+                category_network_desc: "30 commands for managing networks and checking connections",
+                category_search: "Search and Inspection Commands",
+                category_search_desc: "30 commands for searching files and content within the system",
+                category_compression: "Compression and Archiving",
+                category_compression_desc: "30 commands for compressing and decompressing files",
+                category_packages: "Package Management",
+                category_packages_desc: "30 commands for managing packages and updates in Linux",
+                category_misc: "Miscellaneous Commands",
+                category_misc_desc: "30 useful miscellaneous commands that don't belong to other categories",
+                
+                // Search and Filter
+                search_placeholder: "Search for a command or explanation...",
+                search_button: "Search",
+                category_filter: "Category:",
+                all_categories: "All Categories",
+                sort_filter: "Sort by:",
+                sort_name: "Command Name",
+                sort_category: "Category",
+                all_commands: "Displaying all commands (300 commands)",
+                loading_commands: "Loading commands...",
+                
+                // About section
+                about_title: "About the Site",
+                about_p1: "This site was created to facilitate the process of learning Linux commands for both beginners and professionals. The site contains a comprehensive collection of commands classified by function, with the ability to copy the command with one click.",
+                about_p2: "The site features a simple and easy-to-use interface, with support for dark mode to reduce eye strain while browsing at night.",
+                about_p3: "We hope this site will be useful for you in your Linux learning journey.",
+                
+                // Contact section
+                contact_title: "Contact Me",
+                contact_description: "If you have any inquiries or suggestions for developing the site, feel free to contact us via email:",
+                form_name: "Name",
+                form_email: "Email",
+                form_message: "Message",
+                form_submit: "Send Message",
+                
+                // Footer
+                footer_copyright: "© 2025 Linux Commands Learning Site. All rights reserved.",
+                footer_purpose: "This site was created for educational purposes",
+                footer_developers: "Site Developers",
+                
+                // Other messages
+                no_results: "No commands found matching your search.",
+                copied: "Copied!",
+                copy: "Copy",
+                view_all: "Displaying",
+                commands_count: "commands"
+            }
+        };
+
+        // بيانات الأوامر الكاملة مع 300 أمر (30 لكل فئة) مع إضافة خاصية usage
+        const commandsData = {
+            files: [
+                { 
+                    command: "ls", 
+                    description: { ar: "عرض محتويات المجلد الحالي", en: "List directory contents" }, 
+                    explanation: { ar: "يعرض قائمة بالملفات والمجلدات في الدليل الحالي.", en: "Displays a list of files and folders in the current directory." }, 
+                    usage: { ar: "ls [خيارات] [مسار]", en: "ls [options] [path]" } 
+                },
+                { 
+                    command: "ls -l", 
+                    description: { ar: "عرض الملفات بتفاصيل", en: "List files with details" }, 
+                    explanation: { ar: "يعرض الملفات والمجلدات مع معلومات مفصلة مثل الصلاحيات والمالك والحجم.", en: "Displays files and folders with detailed information like permissions, owner, and size." }, 
+                    usage: { ar: "ls -l [مسار]", en: "ls -l [path]" } 
+                },
+                { 
+                    command: "ls -a", 
+                    description: { ar: "عرض الملفات المخفية", en: "List hidden files" }, 
+                    explanation: { ar: "يعرض جميع الملفات بما فيها الملفات المخفية التي تبدأ بنقطة (.).", en: "Displays all files including hidden files that start with a dot (.)." }, 
+                    usage: { ar: "ls -a [مسار]", en: "ls -a [path]" } 
+                },
+                { 
+                    command: "cd", 
+                    description: { ar: "الانتقال بين المجلدات", en: "Change directory" }, 
+                    explanation: { ar: "يغير الدليل الحالي إلى الدليل المحدد. استخدام cd بدون معامل يعود إلى الدليل الرئيسي.", en: "Changes the current directory to the specified directory. Using cd without arguments returns to the home directory." }, 
+                    usage: { ar: "cd [المجلد]", en: "cd [directory]" } 
+                },
+                { 
+                    command: "pwd", 
+                    description: { ar: "عرض المسار الحالي", en: "Print working directory" }, 
+                    explanation: { ar: "يطبع المسار الكامل للدليل الحالي.", en: "Prints the full path of the current directory." }, 
+                    usage: { ar: "pwd", en: "pwd" } 
+                },
+                { 
+                    command: "mkdir", 
+                    description: { ar: "إنشاء مجلد جديد", en: "Create directory" }, 
+                    explanation: { ar: "ينشئ مجلد جديد بالاسم المحدد.", en: "Creates a new directory with the specified name." }, 
+                    usage: { ar: "mkdir [اسم_المجلد]", en: "mkdir [directory_name]" } 
+                },
+                { 
+                    command: "rmdir", 
+                    description: { ar: "حذف مجلد فارغ", en: "Remove empty directory" }, 
+                    explanation: { ar: "يحذف مجلد فارغ. لا يمكن استخدامه لحذف مجلد يحتوي على ملفات.", en: "Removes an empty directory. Cannot be used to delete a directory containing files." }, 
+                    usage: { ar: "rmdir [اسم_المجلد]", en: "rmdir [directory_name]" } 
+                },
+                { 
+                    command: "rm", 
+                    description: { ar: "حذف ملف أو مجلد", en: "Remove files or directories" }, 
+                    explanation: { ar: "يحذف الملفات أو المجلدات. استخدام rm -r لحذف المجلدات غير الفارغة.", en: "Removes files or directories. Use rm -r to delete non-empty directories." }, 
+                    usage: { ar: "rm [خيارات] [اسم_الملف_أو_المجلد]", en: "rm [options] [file_or_directory]" } 
+                },
+                { 
+                    command: "cp", 
+                    description: { ar: "نسخ ملفات أو مجلدات", en: "Copy files or directories" }, 
+                    explanation: { ar: "ينسخ الملفات أو المجلدات من موقع إلى آخر.", en: "Copies files or directories from one location to another." }, 
+                    usage: { ar: "cp [خيارات] [المصدر] [الوجهة]", en: "cp [options] [source] [destination]" } 
+                },
+                { 
+                    command: "mv", 
+                    description: { ar: "نقل أو إعادة تسمية الملفات", en: "Move or rename files" }, 
+                    explanation: { ar: "ينقل الملفات أو المجلدات أو يعيد تسميتها.", en: "Moves files or directories, or renames them." }, 
+                    usage: { ar: "mv [خيارات] [المصدر] [الوجهة]", en: "mv [options] [source] [destination]" } 
+                },
+                { 
+                    command: "touch", 
+                    description: { ar: "إنشاء ملف جديد أو تحديث وقت التعديل", en: "Create file or update modification time" }, 
+                    explanation: { ar: "ينشئ ملف جديد فارغ أو يحدث وقت التعديل لملف موجود.", en: "Creates a new empty file or updates the modification time of an existing file." }, 
+                    usage: { ar: "touch [اسم_الملف]", en: "touch [filename]" } 
+                },
+                { 
+                    command: "find", 
+                    description: { ar: "البحث عن الملفات", en: "Search for files" }, 
+                    explanation: { ar: "يبحث عن الملفات في الدليل الحالي أو أدلة فرعية بناء على معايير محددة.", en: "Searches for files in the current directory or subdirectories based on specified criteria." }, 
+                    usage: { ar: "find [مسار] [خيارات]", en: "find [path] [options]" } 
+                },
+                { 
+                    command: "locate", 
+                    description: { ar: "البحث السريع عن الملفات", en: "Quick file search" }, 
+                    explanation: { ar: "يبحث بسرعة عن الملفات باستخدام قاعدة بيانات محدثة.", en: "Quickly searches for files using an updated database." }, 
+                    usage: { ar: "locate [نمط_البحث]", en: "locate [search_pattern]" } 
+                },
+                { 
+                    command: "which", 
+                    description: { ar: "إظهار مسار الأمر", en: "Show command path" }, 
+                    explanation: { ar: "يعرض المسار الكامل للأمر القابل للتنفيذ.", en: "Displays the full path of the executable command." }, 
+                    usage: { ar: "which [اسم_الأمر]", en: "which [command_name]" } 
+                },
+                { 
+                    command: "whereis", 
+                    description: { ar: "تحديد موقع الأمر", en: "Locate command" }, 
+                    explanation: { ar: "يعرض موقع الأمر، ملف المصدر، والصفحة دليلية الخاصة به.", en: "Shows the location of the command, source file, and its manual page." }, 
+                    usage: { ar: "whereis [اسم_الأمر]", en: "whereis [command_name]" } 
+                },
+                { 
+                    command: "file", 
+                    description: { ar: "تحديد نوع الملف", en: "Determine file type" }, 
+                    explanation: { ar: "يحدد نوع الملف بناء على محتواه.", en: "Determines the file type based on its content." }, 
+                    usage: { ar: "file [اسم_الملف]", en: "file [filename]" } 
+                },
+                { 
+                    command: "du", 
+                    description: { ar: "عرض حجم الملفات والمجلدات", en: "Display file and directory sizes" }, 
+                    explanation: { ar: "يعرض حجم استخدام المساحة لللملفات والمجلدات.", en: "Shows disk space usage for files and directories." }, 
+                    usage: { ar: "du [خيارات] [مسار]", en: "du [options] [path]" } 
+                },
+                { 
+                    command: "df", 
+                    description: { ar: "عرض مساحة القرص المتاحة", en: "Display disk space" }, 
+                    explanation: { ar: "يعرض معلومات عن مساحة القرص المتاحة والمستخدمة.", en: "Shows information about available and used disk space." }, 
+                    usage: { ar: "df [خيارات]", en: "df [options]" } 
+                },
+                { 
+                    command: "chmod", 
+                    description: { ar: "تغيير صلاحيات الملف", en: "Change file permissions" }, 
+                    explanation: { ar: "يغير صلاحيات الوصول إلى الملفات والمجلدات.", en: "Changes access permissions for files and directories." }, 
+                    usage: { ar: "chmod [الصلاحيات] [الملف]", en: "chmod [permissions] [file]" } 
+                },
+                { 
+                    command: "chown", 
+                    description: { ar: "تغيير مالك الملف", en: "Change file owner" }, 
+                    explanation: { ar: "يغير ملكية الملفات والمجلدات.", en: "Changes ownership of files and directories." }, 
+                    usage: { ar: "chown [المستخدم] [الملف]", en: "chown [user] [file]" } 
+                },
+                { 
+                    command: "chgrp", 
+                    description: { ar: "تغيير مجموعة الملف", en: "Change file group" }, 
+                    explanation: { ar: "يغير مجموعة الملفات والمجلدات.", en: "Changes group ownership of files and directories." }, 
+                    usage: { ar: "chgrp [المجموعة] [الملف]", en: "chgrp [group] [file]" } 
+                },
+                { 
+                    command: "ln", 
+                    description: { ar: "إنشاء روابط بين الملفات", en: "Create links between files" }, 
+                    explanation: { ar: "ينشئ روابط صلبة أو رمزية بين الملفات.", en: "Creates hard or symbolic links between files." }, 
+                    usage: { ar: "ln [خيارات] [المصدر] [الرابط]", en: "ln [options] [source] [link]" } 
+                },
+                { 
+                    command: "tree", 
+                    description: { ar: "عرض هيكل المجلدات كشجرة", en: "Display directory structure as tree" }, 
+                    explanation: { ar: "يعرض هيكل المجلدات والملفات على شكل شجرة.", en: "Displays directory and file structure as a tree." }, 
+                    usage: { ar: "tree [خيارات] [مسار]", en: "tree [options] [path]" } 
+                },
+                { 
+                    command: "mount", 
+                    description: { ar: "تركيب نظام ملفات", en: "Mount file system" }, 
+                    explanation: { ar: "يركب نظام ملفات على دليل معين.", en: "Mounts a file system on a specific directory." }, 
+                    usage: { ar: "mount [خيارات] [الجهاز] [النقطة]", en: "mount [options] [device] [mount_point]" } 
+                },
+                { 
+                    command: "umount", 
+                    description: { ar: "فصل نظام ملفات", en: "Unmount file system" }, 
+                    explanation: { ar: "يفصل نظام ملفات عن الدليل الذي تم تركيبه عليه.", en: "Unmounts a file system from the directory it was mounted on." }, 
+                    usage: { ar: "umount [النقطة_أو_الجهاز]", en: "umount [mount_point_or_device]" } 
+                },
+                { 
+                    command: "stat", 
+                    description: { ar: "عرض معلومات مفصلة عن الملف", en: "Display detailed file information" }, 
+                    explanation: { ar: "يعرض معلومات مفصلة عن الملف بما في ذلك حجمه، صلاحياته، وأوقات الوصول.", en: "Displays detailed information about a file including its size, permissions, and access times." }, 
+                    usage: { ar: "stat [اسم_الملف]", en: "stat [filename]" } 
+                },
+                { 
+                    command: "wc", 
+                    description: { ar: "عد الكلمات، الأسطر، والبايتات", en: "Count words, lines, and bytes" }, 
+                    explanation: { ar: "يعد عدد الكلمات، الأسطر، الأحرف، أو البايتات في الملف.", en: "Counts the number of words, lines, characters, or bytes in a file." }, 
+                    usage: { ar: "wc [خيارات] [الملف]", en: "wc [options] [file]" } 
+                },
+                { 
+                    command: "split", 
+                    description: { ar: "تقسيم ملف إلى أجزاء", en: "Split file into parts" }, 
+                    explanation: { ar: "يقسم الملف إلى أجزاء أصغر.", en: "Splits a file into smaller parts." }, 
+                    usage: { ar: "split [خيارات] [الملف]", en: "split [options] [file]" } 
+                },
+                { 
+                    command: "rename", 
+                    description: { ar: "إعادة تسمية مجموعة من الملفات", en: "Rename multiple files" }, 
+                    explanation: { ar: "يعيد تسمية مجموعة من الملفات بناء على نمط معين.", en: "Renames multiple files based on a specified pattern." }, 
+                    usage: { ar: "rename [التعبير] [الاستبدال] [الملفات]", en: "rename [expression] [replacement] [files]" } 
+                }
+            ],
+            content: [
+                { 
+                    command: "cat", 
+                    description: { ar: "عرض محتوى الملف", en: "Display file content" }, 
+                    explanation: { ar: "يعرض محتوى الملف في الطرفية.", en: "Displays file content in the terminal." }, 
+                    usage: { ar: "cat [خيارات] [الملف]", en: "cat [options] [file]" } 
+                },
+                { 
+                    command: "more", 
+                    description: { ar: "عرض محتوى الملف صفحة بصفحة", en: "Display file content page by page" }, 
+                    explanation: { ar: "يعرض محتوى الملف صفحة بصفحة للتمكن من قراءة الملفات الكبيرة.", en: "Displays file content page by page for reading large files." }, 
+                    usage: { ar: "more [خيارات] [الملف]", en: "more [options] [file]" } 
+                },
+                { 
+                    command: "less", 
+                    description: { ar: "عرض محتوى الملف مع إمكانية التمرير", en: "Display file content with scrolling" }, 
+                    explanation: { ar: "يعرض محتوى الملف مع إمكانية التمرير للخلف والأمام.", en: "Displays file content with the ability to scroll forward and backward." }, 
+                    usage: { ar: "less [خيارات] [الملف]", en: "less [options] [file]" } 
+                },
+                { 
+                    command: "head", 
+                    description: { ar: "عرض أول جزء من الملف", en: "Display first part of file" }, 
+                    explanation: { ar: "يعرض الأسطر الأولى من الملف (10 أسطر افتراضياً).", en: "Displays the first lines of a file (10 lines by default)." }, 
+                    usage: { ar: "head [خيارات] [الملف]", en: "head [options] [file]" } 
+                },
+                { 
+                    command: "tail", 
+                    description: { ar: "عرض آخر جزء من الملف", en: "Display last part of file" }, 
+                    explanation: { ar: "يعرض الأسطر الأخيرة من الملف (10 أسطر افتراضياً).", en: "Displays the last lines of a file (10 lines by default)." }, 
+                    usage: { ar: "tail [خيارات] [الملف]", en: "tail [options] [file]" } 
+                },
+                { 
+                    command: "grep", 
+                    description: { ar: "البحث عن نمط في الملف", en: "Search for pattern in file" }, 
+                    explanation: { ar: "يبحث عن نمط معين (نص أو تعبير منتظم) في الملف.", en: "Searches for a specific pattern (text or regular expression) in a file." }, 
+                    usage: { ar: "grep [خيارات] [النمط] [الملف]", en: "grep [options] [pattern] [file]" } 
+                },
+                { 
+                    command: "sed", 
+                    description: { ar: "محرر النصوص للتيار", en: "Stream text editor" }, 
+                    explanation: { ar: "يقوم بمعالجة وتحويل النص في التيار أو الملف.", en: "Processes and transforms text in a stream or file." }, 
+                    usage: { ar: "sed [خيارات] [الأوامر] [الملف]", en: "sed [options] [commands] [file]" } 
+                },
+                { 
+                    command: "awk", 
+                    description: { ar: "لغة معالجة النصوص", en: "Text processing language" }, 
+                    explanation: { ar: "لغة برمجة لمعالجة النصوص واستخراج البيانات.", en: "A programming language for text processing and data extraction." }, 
+                    usage: { ar: "awk [خيارات] [النمط] [الإجراء] [الملف]", en: "awk [options] [pattern] [action] [file]" } 
+                },
+                { 
+                    command: "cut", 
+                    description: { ar: "استخراج أجزاء من كل سطر", en: "Extract parts from each line" }, 
+                    explanation: { ar: "يقطع أجزاء محددة من كل سطر في الملف.", en: "Cuts specific parts from each line in a file." }, 
+                    usage: { ar: "cut [خيارات] [الملف]", en: "cut [options] [file]" } 
+                },
+                { 
+                    command: "sort", 
+                    description: { ar: "ترتيب محتويات الملف", en: "Sort file contents" }, 
+                    explanation: { ar: "يرتب الأسطر في الملف أبجدياً أو رقمياً.", en: "Sorts lines in a file alphabetically or numerically." }, 
+                    usage: { ar: "sort [خيارات] [الملف]", en: "sort [options] [file]" } 
+                },
+                { 
+                    command: "uniq", 
+                    description: { ar: "إزالة الأسطر المكررة", en: "Remove duplicate lines" }, 
+                    explanation: { ar: "يزيل أو يعد الأسطر المتتالية المكررة في الملف.", en: "Removes or counts consecutive duplicate lines in a file." }, 
+                    usage: { ar: "uniq [خيارات] [الملف]", en: "uniq [options] [file]" } 
+                },
+                { 
+                    command: "diff", 
+                    description: { ar: "مقارنة ملفين وإظهار الفروق", en: "Compare files and show differences" }, 
+                    explanation: { ar: "يقارن بين ملفين ويظهر الفروق بينهما.", en: "Compares two files and shows the differences between them." }, 
+                    usage: { ar: "diff [خيارات] [الملف1] [الملف2]", en: "diff [options] [file1] [file2]" } 
+                },
+                { 
+                    command: "cmp", 
+                    description: { ar: "مقارنة ملفين بايتاً بايتاً", en: "Compare files byte by byte" }, 
+                    explanation: { ar: "يقارن بين ملفين بايتاً بايتاً ويظهر أول اختلاف.", en: "Compares two files byte by byte and shows the first difference." }, 
+                    usage: { ar: "cmp [خيارات] [الملف1] [الملف2]", en: "cmp [options] [file1] [file2]" } 
+                },
+                { 
+                    command: "comm", 
+                    description: { ar: "مقارنة ملفين مصنفين", en: "Compare sorted files" }, 
+                    explanation: { ar: "تقارنة ملفين مصنفين سطراً سطراً.", en: "Compares two sorted files line by line." }, 
+                    usage: { ar: "comm [خيارات] [الملف1] [الملف2]", en: "comm [options] [file1] [file2]" } 
+                },
+                { 
+                    command: "paste", 
+                    description: { ar: "دمج أسطر من ملفات متعددة", en: "Merge lines from multiple files" }, 
+                    explanation: { ar: "يدمج الأسطر من ملفات متعددة بشكل متوازي.", en: "Merges lines from multiple files in parallel." }, 
+                    usage: { ar: "paste [خيارات] [الملفات]", en: "paste [options] [files]" } 
+                },
+                { 
+                    command: "join", 
+                    description: { ar: "ربط سطور من ملفين بناء على حقل مشترك", en: "Join lines from two files based on common field" }, 
+                    explanation: { ar: "يربط سطور من ملفين بناء على حقل مشترك بينهما.", en: "Joins lines from two files based on a common field between them." }, 
+                    usage: { ar: "join [خيارات] [الملف1] [الملف2]", en: "join [options] [file1] [file2]" } 
+                },
+                { 
+                    command: "tr", 
+                    description: { ar: "ترجمة أو حذف أحرف", en: "Translate or delete characters" }, 
+                    explanation: { ar: "يترجم أو يحذف أحرف من النص المدخل.", en: "Translates or deletes characters from the input text." }, 
+                    usage: { ar: "tr [خيارات] [المجموعة1] [المجموعة2]", en: "tr [options] [set1] [set2]" } 
+                },
+                { 
+                    command: "tee", 
+                    description: { ar: "إعادة توجيه المدخل إلى ملف ومخرج قياسي", en: "Redirect input to file and standard output" }, 
+                    explanation: { ar: "يقرأ من المدخل القياسي ويكتب إلى المخرج القياسي وإلى ملف.", en: "Reads from standard input and writes to standard output and to a file." }, 
+                    usage: { ar: "tee [خيارات] [الملف]", en: "tee [options] [file]" } 
+                },
+                { 
+                    command: "nl", 
+                    description: { ar: "ترقيم الأسطر في الملف", en: "Number lines in file" }, 
+                    explanation: { ar: "يضيف أرقاماً للأسطر في الملف.", en: "Adds line numbers to the lines in a file." }, 
+                    usage: { ar: "nl [خيارات] [الملف]", en: "nl [options] [file]" } 
+                },
+                { 
+                    command: "od", 
+                    description: { ar: "عرض الملف بتنسيقات مختلفة", en: "Display file in different formats" }, 
+                    explanation: { ar: "يعرض الملف بتنسيقات مختلفة (ثماني، سداسي عشري، إلخ).", en: "Displays a file in different formats (octal, hexadecimal, etc.)." }, 
+                    usage: { ar: "od [خيارات] [الملف]", en: "od [options] [file]" } 
+                },
+                { 
+                    command: "hexdump", 
+                    description: { ar: "عرض المحتوى بتنسيق سداسي عشري", en: "Display content in hexadecimal format" }, 
+                    explanation: { ar: "يعرض محتوى الملف بتنسيق سداسي عشري.", en: "Displays file content in hexadecimal format." }, 
+                    usage: { ar: "hexdump [خيارات] [الملف]", en: "hexdump [options] [file]" } 
+                },
+                { 
+                    command: "xxd", 
+                    description: { ar: "إنشاء أو عكس تفريغ سداسي عشري", en: "Create or reverse hexadecimal dump" }, 
+                    explanation: { ar: "ينشئ تفريغاً سداسياً عشرياً من ملف أو يعكسه.", en: "Creates a hexadecimal dump from a file or reverses it." }, 
+                    usage: { ar: "xxd [خيارات] [الملف]", en: "xxd [options] [file]" } 
+                },
+                { 
+                    command: "fold", 
+                    description: { ar: "طي الأسطر الطويلة", en: "Fold long lines" }, 
+                    explanation: { ar: "يطوي الأسطر الطويلة إلى طول معين.", en: "Folds long lines to a specified width." }, 
+                    usage: { ar: "fold [خيارات] [الملف]", en: "fold [options] [file]" } 
+                },
+                { 
+                    command: "fmt", 
+                    description: { ar: "تنسيق النص", en: "Format text" }, 
+                    explanation: { ar: "يقوم بتنسيق النص لجعله أكثر قابلية للقراءة.", en: "Formats text to make it more readable." }, 
+                    usage: { ar: "fmt [خيارات] [الملف]", en: "fmt [options] [file]" } 
+                },
+                { 
+                    command: "pr", 
+                    description: { ar: "تجهيز الملف للطباعة", en: "Prepare file for printing" }, 
+                    explanation: { ar: "يقوم بتجهيز الملف للطباعة بإضافة ترويسات وتذييلات.", en: "Prepares a file for printing by adding headers and footers." }, 
+                    usage: { ar: "pr [خيارات] [الملف]", en: "pr [options] [file]" } 
+                },
+                { 
+                    command: "column", 
+                    description: { ar: "تنسيق النص في أعمدة", en: "Format text into columns" }, 
+                    explanation: { ar: "يقوم بتنسيق النص في أعمدة.", en: "Formats text into columns." }, 
+                    usage: { ar: "column [خيارات] [الملف]", en: "column [options] [file]" } 
+                },
+                { 
+                    command: "expand", 
+                    description: { ar: "تحويل علامات التبويب إلى مسافات", en: "Convert tabs to spaces" }, 
+                    explanation: { ar: "يحول علامات التبويب إلى مسافات في النص.", en: "Converts tabs to spaces in text." }, 
+                    usage: { ar: "expand [خيارات] [الملف]", en: "expand [options] [file]" } 
+                },
+                { 
+                    command: "unexpand", 
+                    description: { ar: "تحويل المسافات إلى علامات تبويب", en: "Convert spaces to tabs" }, 
+                    explanation: { ar: "يحول المسافات إلى علامات تبويب في النص.", en: "Converts spaces to tabs in text." }, 
+                    usage: { ar: "unexpand [خيارات] [الملف]", en: "unexpand [options] [file]" } 
+                },
+                { 
+                    command: "strings", 
+                    description: { ar: "عرض السلاسل النصية في الملف", en: "Display text strings in file" }, 
+                    explanation: { ar: "يعرض السلاسل النصية القابلة للطباعة في الملف.", en: "Displays printable text strings in a file." }, 
+                    usage: { ar: "strings [خيارات] [الملف]", en: "strings [options] [file]" } 
+                },
+                { 
+                    command: "tac", 
+                    description: { ar: "عرض الملف بشكل عكسي", en: "Display file in reverse" }, 
+                    explanation: { ar: "يعرض الملف بشكل عكسي (من الأخير إلى الأول).", en: "Displays a file in reverse order (from last to first)." }, 
+                    usage: { ar: "tac [خيارات] [الملف]", en: "tac [options] [file]" } 
+                }
+            ],
+            users: [
+                { 
+                    command: "whoami", 
+                    description: { ar: "عرض اسم المستخدم الحالي", en: "Display current username" }, 
+                    explanation: { ar: "يعرض اسم المستخدم الحالي المسجل في النظام.", en: "Displays the current logged-in username." }, 
+                    usage: { ar: "whoami", en: "whoami" } 
+                },
+                { 
+                    command: "id", 
+                    description: { ar: "عرض معلومات هوية المستخدم", en: "Display user identity information" }, 
+                    explanation: { ar: "يعرض معلومات عن هوية المستخدم والمجموعات التي ينتمي إليها.", en: "Displays information about user identity and groups they belong to." }, 
+                    usage: { ar: "id [خيارات] [المستخدم]", en: "id [options] [user]" } 
+                },
+                { 
+                    command: "who", 
+                    description: { ar: "عرض المستخدمين المسجلين", en: "Display logged in users" }, 
+                    explanation: { ar: "يعرض قائمة بالمستخدمين المسجلين حاليًا في النظام.", en: "Displays a list of currently logged in users." }, 
+                    usage: { ar: "who [خيارات]", en: "who [options]" } 
+                },
+                { 
+                    command: "w", 
+                    description: { ar: "عرض المستخدمين والنشاطات", en: "Display users and their activities" }, 
+                    explanation: { ar: "يعرض معلومات عن المستخدمين المسجلين وما يقومون بتنفيذه.", en: "Displays information about logged in users and what they are executing." }, 
+                    usage: { ar: "w [خيارات] [المستخدم]", en: "w [options] [user]" } 
+                },
+                { 
+                    command: "last", 
+                    description: { ar: "عرض سجل تسجيلات الدخول", en: "Display login history" }, 
+                    explanation: { ar: "يعرض سجل تسجيلات الدخول للمستخدمين.", en: "Displays login history for users." }, 
+                    usage: { ar: "last [خيارات]", en: "last [options]" } 
+                },
+                { 
+                    command: "lastlog", 
+                    description: { ar: "عرض آخر مرة سجل فيها كل مستخدم", en: "Display last login for each user" }, 
+                    explanation: { ar: "يعرض وقت آخر تسجيل دخول لكل مستخدم في النظام.", en: "Displays the last login time for each user in the system." }, 
+                    usage: { ar: "lastlog [خيارات]", en: "lastlog [options]" } 
+                },
+                { 
+                    command: "users", 
+                    description: { ar: "عرض أسماء المستخدمين المسجلين", en: "Display names of logged in users" }, 
+                    explanation: { ar: "يعرض أسماء المستخدمين المسجلين حاليًا في النظام.", en: "Displays the names of currently logged in users." }, 
+                    usage: { ar: "users [خيارات]", en: "users [options]" } 
+                },
+                { 
+                    command: "finger", 
+                    description: { ar: "عرض معلومات عن المستخدمين", en: "Display information about users" }, 
+                    explanation: { ar: "يعرض معلومات مفصلة عن المستخدمين.", en: "Displays detailed information about users." }, 
+                    usage: { ar: "finger [خيارات] [المستخدم]", en: "finger [options] [user]" } 
+                },
+                { 
+                    command: "groups", 
+                    description: { ar: "عرض مجموعات المستخدم", en: "Display user groups" }, 
+                    explanation: { ar: "يعرض المجموعات التي ينتمي إليها المستخدم.", en: "Displays the groups a user belongs to." }, 
+                    usage: { ar: "groups [المستخدم]", en: "groups [user]" } 
+                },
+                { 
+                    command: "passwd", 
+                    description: { ar: "تغيير كلمة مرور المستخدم", en: "Change user password" }, 
+                    explanation: { ar: "يسمح للمستخدم بتغيير كلمة المرور الخاصة به.", en: "Allows a user to change their password." }, 
+                    usage: { ar: "passwd [خيارات] [المستخدم]", en: "passwd [options] [user]" } 
+                },
+                { 
+                    command: "chage", 
+                    description: { ar: "تغيير معلومات انتهاء كلمة المرور", en: "Change password expiration information" }, 
+                    explanation: { ar: "يغير معلومات انتهاء صلاحية كلمة مرور المستخدم.", en: "Changes password expiration information for a user." }, 
+                    usage: { ar: "chage [خيارات] [المستخدم]", en: "chage [options] [user]" } 
+                },
+                { 
+                    command: "useradd", 
+                    description: { ar: "إضافة مستخدم جديد", en: "Add new user" }, 
+                    explanation: { ar: "يضيف مستخدم جديد إلى النظام.", en: "Adds a new user to the system." }, 
+                    usage: { ar: "useradd [خيارات] [المستخدم]", en: "useradd [options] [user]" } 
+                },
+                { 
+                    command: "userdel", 
+                    description: { ar: "حذف مستخدم", en: "Delete user" }, 
+                    explanation: { ar: "يحذف مستخدم من النظام.", en: "Deletes a user from the system." }, 
+                    usage: { ar: "userdel [خيارات] [المستخدم]", en: "userdel [options] [user]" } 
+                },
+                { 
+                    command: "usermod", 
+                    description: { ar: "تعديل معلومات المستخدم", en: "Modify user information" }, 
+                    explanation: { ar: "يعدل معلومات وحساب المستخدم.", en: "Modifies user account information." }, 
+                    usage: { ar: "usermod [خيارات] [المستخدم]", en: "usermod [options] [user]" } 
+                },
+                { 
+                    command: "groupadd", 
+                    description: { ar: "إضافة مجموعة جديدة", en: "Add new group" }, 
+                    explanation: { ar: "يضيف مجموعة جديدة إلى النظام.", en: "Adds a new group to the system." }, 
+                    usage: { ar: "groupadd [خيارات] [المجموعة]", en: "groupadd [options] [group]" } 
+                },
+                { 
+                    command: "groupdel", 
+                    description: { ar: "حذف مجموعة", en: "Delete group" }, 
+                    explanation: { ar: "يحذف مجموعة من النظام.", en: "Deletes a group from the system." }, 
+                    usage: { ar: "groupdel [المجموعة]", en: "groupdel [group]" } 
+                },
+                { 
+                    command: "groupmod", 
+                    description: { ar: "تعديل معلومات المجموعة", en: "Modify group information" }, 
+                    explanation: { ar: "يعدل معلومات المجموعة.", en: "Modifies group information." }, 
+                    usage: { ar: "groupmod [خيارات] [المجموعة]", en: "groupmod [options] [group]" } 
+                },
+                { 
+                    command: "newgrp", 
+                    description: { ar: "تغيير المجموعة الأساسية", en: "Change primary group" }, 
+                    explanation: { ar: "يغير المجموعة الأساسية للمستخدم أثناء الجلسة.", en: "Changes the user's primary group during the session." }, 
+                    usage: { ar: "newgrp [المجموعة]", en: "newgrp [group]" } 
+                },
+                { 
+                    command: "gpasswd", 
+                    description: { ar: "إدارة كلمات مرور المجموعات", en: "Manage group passwords" }, 
+                    explanation: { ar: "يدير كلمات مرور المجموعات وأعضائها.", en: "Manages group passwords and their members." }, 
+                    usage: { ar: "gpasswd [خيارات] [المجموعة]", en: "gpasswd [options] [group]" } 
+                },
+                { 
+                    command: "chsh", 
+                    description: { ar: "تغيير shell الافتراضي", en: "Change default shell" }, 
+                    explanation: { ar: "يغير shell الافتراضي للمستخدم.", en: "Changes the user's default shell." }, 
+                    usage: { ar: "chsh [خيارات] [المستخدم]", en: "chsh [options] [user]" } 
+                },
+                { 
+                    command: "chfn", 
+                    description: { ar: "تغيير معلومات المستخدم", en: "Change user information" }, 
+                    explanation: { ar: "يغير المعلومات الشخصية للمستخدم (الاسم الكامل، الهاتف، إلخ).", en: "Changes user's personal information (full name, phone, etc.)." }, 
+                    usage: { ar: "chfn [خيارات] [المستخدم]", en: "chfn [options] [user]" } 
+                },
+                { 
+                    command: "su", 
+                    description: { ar: "تبديل المستخدم", en: "Switch user" }, 
+                    explanation: { ar: "يسمح بتبديل هوية المستخدم إلى مستخدم آخر.", en: "Allows switching user identity to another user." }, 
+                    usage: { ar: "su [خيارات] [المستخدم]", en: "su [options] [user]" } 
+                },
+                { 
+                    command: "sudo", 
+                    description: { ar: "تنفيذ أمر كمسؤول", en: "Execute command as superuser" }, 
+                    explanation: { ar: "يسمح للمستخدم بتنفيذ أمر بصلاحيات المستخدم المتفوق (root).", en: "Allows a user to execute a command with superuser (root) privileges." }, 
+                    usage: { ar: "sudo [خيارات] [الأمر]", en: "sudo [options] [command]" } 
+                },
+                { 
+                    command: "visudo", 
+                    description: { ar: "تحرير ملف sudoers", en: "Edit sudoers file" }, 
+                    explanation: { ar: "يحرر ملف sudoers بأمان للتحقق من الأخطاء النحوية.", en: "Edits the sudoers file safely with syntax checking." }, 
+                    usage: { ar: "visudo [خيارات]", en: "visudo [options]" } 
+                },
+                { 
+                    command: "logname", 
+                    description: { ar: "عرض اسم المستخدم المسجل", en: "Display login name" }, 
+                    explanation: { ar: "يعرض اسم المستخدم الذي سجل الدخول إلى الجلسة الحالية.", en: "Displays the name of the user who logged into the current session." }, 
+                    usage: { ar: "logname", en: "logname" } 
+                },
+                { 
+                    command: "wall", 
+                    description: { ar: "إرسال رسالة إلى جميع المستخدمين", en: "Send message to all users" }, 
+                    explanation: { ar: "يرسل رسالة إلى جميع المستخدمين المسجلين.", en: "Sends a message to all logged in users." }, 
+                    usage: { ar: "wall [الرسالة]", en: "wall [message]" } 
+                },
+                { 
+                    command: "write", 
+                    description: { ar: "إرسال رسالة إلى مستخدم معين", en: "Send message to specific user" }, 
+                    explanation: { ar: "يرسل رسالة إلى مستخدم معين مسجل في النظام.", en: "Sends a message to a specific logged in user." }, 
+                    usage: { ar: "write [المستخدم] [الطرفية]", en: "write [user] [terminal]" } 
+                },
+                { 
+                    command: "mesg", 
+                    description: { ar: "التحكم في رسائل المستخدمين", en: "Control user messages" }, 
+                    explanation: { ar: "يتحكم في قبول أو رفض رسائل المستخدمين الآخرين.", en: "Controls acceptance or rejection of messages from other users." }, 
+                    usage: { ar: "mesg [خيارات]", en: "mesg [options]" } 
+                },
+                { 
+                    command: "talk", 
+                    description: { ar: "محادثة مع مستخدم آخر", en: "Chat with another user" }, 
+                    explanation: { ar: "يبدأ محادثة نصية مع مستخدم آخر مسجل في النظام.", en: "Initiates a text chat with another logged in user." }, 
+                    usage: { ar: "talk [المستخدم]", en: "talk [user]" } 
+                }
+            ],
+            processes: [
+                { 
+                    command: "ps", 
+                    description: { ar: "عرض العمليات النشطة", en: "Display active processes" }, 
+                    explanation: { ar: "يعرض لقطة للعمليات النشطة حالياً.", en: "Displays a snapshot of currently active processes." }, 
+                    usage: { ar: "ps [خيارات]", en: "ps [options]" } 
+                },
+                { 
+                    command: "top", 
+                    description: { ar: "عرض العمليات النشطة تفاعلياً", en: "Display active processes interactively" }, 
+                    explanation: { ar: "يعرض العمليات النشطة وتحديثها بشكل تفاعلي.", en: "Displays and updates active processes interactively." }, 
+                    usage: { ar: "top [خيارات]", en: "top [options]" } 
+                },
+                { 
+                    command: "htop", 
+                    description: { ar: "عرض العمليات بطريقة محسنة", en: "Display processes in enhanced way" }, 
+                    explanation: { ar: "إصدار محسن من top مع واجهة ملونة وسهلة الاستخدام.", en: "An enhanced version of top with a colorful and user-friendly interface." }, 
+                    usage: { ar: "htop [خيارات]", en: "htop [options]" } 
+                },
+                { 
+                    command: "pstree", 
+                    description: { ar: "عرض العمليات على شكل شجرة", en: "Display processes as tree" }, 
+                    explanation: { ar: "يعرض العمليات على شكل شجرة تبين العلاقات بينها.", en: "Displays processes as a tree showing relationships between them." }, 
+                    usage: { ar: "pstree [خيارات]", en: "pstree [options]" } 
+                },
+                { 
+                    command: "kill", 
+                    description: { ar: "إرسال إشارة إلى عملية", en: "Send signal to process" }, 
+                    explanation: { ar: "يرسل إشارة إلى عملية معينة لإنهائها أو التحكم فيها.", en: "Sends a signal to a specific process to terminate or control it." }, 
+                    usage: { ar: "kill [خيارات] [PID]", en: "kill [options] [PID]" } 
+                },
+                { 
+                    command: "killall", 
+                    description: { ar: "إنهاء عمليات بالاسم", en: "Terminate processes by name" }, 
+                    explanation: { ar: "يرسل إشارة إنهاء لجميع العمليات التي تطابق الاسم المحدد.", en: "Sends termination signal to all processes matching the specified name." }, 
+                    usage: { ar: "killall [خيارات] [اسم_العملية]", en: "killall [options] [process_name]" } 
+                },
+                { 
+                    command: "pkill", 
+                    description: { ar: "إنهاء عمليات بناء على نمط", en: "Terminate processes based on pattern" }, 
+                    explanation: { ar: "يرسل إشارة إلى العمليات بناء على اسم أو نمط معين.", en: "Sends signal to processes based on name or pattern." }, 
+                    usage: { ar: "pkill [خيارات] [النمط]", en: "pkill [options] [pattern]" } 
+                },
+                { 
+                    command: "nice", 
+                    description: { ar: "تشغيل عملية بأولوية محددة", en: "Run process with specific priority" }, 
+                    explanation: { ar: "يشغل عملية بقيمة nice محددة (تؤثر على أولوية التنفيذ).", en: "Runs a process with a specific nice value (affects execution priority)." }, 
+                    usage: { ar: "nice [خيارات] [الأمر]", en: "nice [options] [command]" } 
+                },
+                { 
+                    command: "renice", 
+                    description: { ar: "تغيير أولوية عملية قائمة", en: "Change priority of existing process" }, 
+                    explanation: { ar: "يغير قيمة nice لعملية قائمة (يغير أولويتها).", en: "Changes the nice value of an existing process (changes its priority)." }, 
+                    usage: { ar: "renice [الأولوية] [خيارات] [PID]", en: "renice [priority] [options] [PID]" } 
+                },
+                { 
+                    command: "bg", 
+                    description: { ar: "استئناف عملية في الخلفية", en: "Resume process in background" }, 
+                    explanation: { ar: "يستأنف عملية موقوفة لتعمل في الخلفية.", en: "Resumes a suspended process to run in the background." }, 
+                    usage: { ar: "bg [رقم_العملية]", en: "bg [job_number]" } 
+                },
+                { 
+                    command: "fg", 
+                    description: { ar: "جلب عملية إلى المقدمة", en: "Bring process to foreground" }, 
+                    explanation: { ar: "يجلب عملية تعمل في الخلفية إلى المقدمة.", en: "Brings a background process to the foreground." }, 
+                    usage: { ar: "fg [رقم_العملية]", en: "fg [job_number]" } 
+                },
+                { 
+                    command: "jobs", 
+                    description: { ar: "عرض العمليات في الخلفية", en: "Display background processes" }, 
+                    explanation: { ar: "يعرض قائمة بالعمليات التي تعمل في الخلفية.", en: "Displays a list of processes running in the background." }, 
+                    usage: { ar: "jobs [خيارات]", en: "jobs [options]" } 
+                },
+                { 
+                    command: "nohup", 
+                    description: { ar: "تشغيل عملية مقاومة للإغلاق", en: "Run process immune to hangups" }, 
+                    explanation: { ar: "يشغل عملية ستستمر في العمل حتى بعد خروج المستخدم من النظام.", en: "Runs a process that will continue to work even after the user logs out." }, 
+                    usage: { ar: "nohup [الأمر]", en: "nohup [command]" } 
+                },
+                { 
+                    command: "time", 
+                    description: { ar: "قياس وقت تنفيذ الأمر", en: "Measure command execution time" }, 
+                    explanation: { ar: "يقيس الوقت الذي يستغرقه تنفيذ أمر معين.", en: "Measures the time taken to execute a specific command." }, 
+                    usage: { ar: "time [الأمر]", en: "time [command]" } 
+                },
+                { 
+                    command: "timeout", 
+                    description: { ar: "تشغيل أمر مع وقت محدد", en: "Run command with time limit" }, 
+                    explanation: { ar: "يشغل أمر معين وينهيه بعد وقت محدد.", en: "Runs a specific command and terminates it after a specified time." }, 
+                    usage: { ar: "timeout [الوقت] [الأمر]", en: "timeout [time] [command]" } 
+                },
+                { 
+                    command: "watch", 
+                    description: { ar: "تنفيذ أمر بشكل متكرر", en: "Execute command repeatedly" }, 
+                    explanation: { ar: "ينفذ أمر معين بشكل متكرر ويعرض النتائج.", en: "Executes a specific command repeatedly and displays the results." }, 
+                    usage: { ar: "watch [خيارات] [الأمر]", en: "watch [options] [command]" } 
+                },
+                { 
+                    command: "at", 
+                    description: { ar: "جدولة تنفيذ أمر لمرة واحدة", en: "Schedule one-time command execution" }, 
+                    explanation: { ar: "يحدد وقتاً لتنفيذ أمر مرة واحدة في المستقبل.", en: "Schedules a time to execute a command once in the future." }, 
+                    usage: { ar: "at [الوقت]", en: "at [time]" } 
+                },
+                { 
+                    command: "atq", 
+                    description: { ar: "عرض المهام المجدولة", en: "Display scheduled tasks" }, 
+                    explanation: { ar: "يعرض قائمة بالمهام المجدولة باستخدام at.", en: "Displays a list of tasks scheduled using at." }, 
+                    usage: { ar: "atq [خيارات]", en: "atq [options]" } 
+                },
+                { 
+                    command: "atrm", 
+                    description: { ar: "إزالة مهمة مجدولة", en: "Remove scheduled task" }, 
+                    explanation: { ar: "يزيل مهمة مجدولة من قائمة at.", en: "Removes a scheduled task from the at list." }, 
+                    usage: { ar: "atrm [رقم_المهمة]", en: "atrm [job_number]" } 
+                },
+                { 
+                    command: "crontab", 
+                    description: { ar: "جدولة مهام متكررة", en: "Schedule recurring tasks" }, 
+                    explanation: { ar: "يدير جدولة المهام المتكررة باستخدام cron.", en: "Manages scheduling of recurring tasks using cron." }, 
+                    usage: { ar: "crontab [خيارات] [الملف]", en: "crontab [options] [file]" } 
+                },
+                { 
+                    command: "batch", 
+                    description: { ar: "تنفيذ أمر عندما يكون الحمل منخفضاً", en: "Execute command when system load is low" }, 
+                    explanation: { ar: "ينفذ أمر عندما يكون حمل النظام منخفضاً.", en: "Executes a command when the system load is low." }, 
+                    usage: { ar: "batch [الأمر]", en: "batch [command]" } 
+                },
+                { 
+                    command: "sleep", 
+                    description: { ar: "تأخير التنفيذ لفترة", en: "Delay execution for a period" }, 
+                    explanation: { ar: "يؤجل التنفيذ لفترة محددة من الوقت.", en: "Delays execution for a specified period of time." }, 
+                    usage: { ar: "sleep [الوقت]", en: "sleep [time]" } 
+                },
+                { 
+                    command: "wait", 
+                    description: { ar: "انتظار انتهاء عملية", en: "Wait for process to finish" }, 
+                    explanation: { ar: "ينتظر حتى تنتهي عملية معينة.", en: "Waits until a specific process finishes." }, 
+                    usage: { ar: "wait [PID]", en: "wait [PID]" } 
+                },
+                { 
+                    command: "pgrep", 
+                    description: { ar: "البحث عن عمليات بناء على اسم", en: "Search for processes by name" }, 
+                    explanation: { ar: "يبحث عن عمليات تطابق اسم معين ويعيد معرف العملية.", en: "Searches for processes matching a specific name and returns the process ID." }, 
+                    usage: { ar: "pgrep [خيارات] [النمط]", en: "pgrep [options] [pattern]" } 
+                },
+                { 
+                    command: "pidof", 
+                    description: { ar: "إيجاد معرف عملية بالاسم", en: "Find process ID by name" }, 
+                    explanation: { ar: "يعيد معرف العملية (PID) لعملية معينة بالاسم.", en: "Returns the process ID (PID) of a specific process by name." }, 
+                    usage: { ar: "pidof [خيارات] [اسم_العملية]", en: "pidof [options] [process_name]" } 
+                }
+            ],
+            system: [
+                { 
+                    command: "uname", 
+                    description: { ar: "عرض معلومات النظام", en: "Display system information" }, 
+                    explanation: { ar: "يعرض معلومات أساسية عن نظام التشغيل والنواة.", en: "Displays basic information about the operating system and kernel." }, 
+                    usage: { ar: "uname [خيارات]", en: "uname [options]" } 
+                },
+                { 
+                    command: "hostname", 
+                    description: { ar: "عرض أو تعيين اسم المضيف", en: "Display or set hostname" }, 
+                    explanation: { ar: "يعرض أو يغير اسم المضيف للنظام.", en: "Displays or changes the system hostname." }, 
+                    usage: { ar: "hostname [خيارات] [الاسم]", en: "hostname [options] [name]" } 
+                },
+                { 
+                    command: "dmesg", 
+                    description: { ar: "عرض رسائل النواة", en: "Display kernel messages" }, 
+                    explanation: { ar: "يعرض رسائل حلقة النواة (kernel ring buffer).", en: "Displays kernel ring buffer messages." }, 
+                    usage: { ar: "dmesg [خيارات]", en: "dmesg [options]" } 
+                },
+                { 
+                    command: "uptime", 
+                    description: { ar: "عرض مدة تشغيل النظام", en: "Display system uptime" }, 
+                    explanation: { ar: "يعرض مدة تشغيل النظام ومتوسط الحمل.", en: "Displays system uptime and load average." }, 
+                    usage: { ar: "uptime [خيارات]", en: "uptime [options]" } 
+                },
+                { 
+                    command: "free", 
+                    description: { ar: "عرض استخدام الذاكرة", en: "Display memory usage" }, 
+                    explanation: { ar: "يعرض كمية الذاكرة الحرة والمستخدمة في النظام.", en: "Displays the amount of free and used memory in the system." }, 
+                    usage: { ar: "free [خيارات]", en: "free [options]" } 
+                },
+                { 
+                    command: "vmstat", 
+                    description: { ar: "عرض إحصائيات النظام", en: "Display system statistics" }, 
+                    explanation: { ar: "يعرض إحصائيات عن الذاكرة الافتراضية والعمليات والأقراص.", en: "Displays statistics about virtual memory, processes, and disks." }, 
+                    usage: { ar: "vmstat [خيارات] [الفاصل] [عدد]", en: "vmstat [options] [interval] [count]" } 
+                },
+                { 
+                    command: "iostat", 
+                    description: { ar: "عرض إحصائيات الأقراص", en: "Display disk statistics" }, 
+                    explanation: { ar: "يعرض إحصائيات عن أداء أجهزة التخزين والأقراص.", en: "Displays statistics about storage devices and disk performance." }, 
+                    usage: { ar: "iostat [خيارات] [الفاصل] [عدد]", en: "iostat [options] [interval] [count]" } 
+                },
+                { 
+                    command: "mpstat", 
+                    description: { ar: "عرض إحصائيات المعالجات", en: "Display processor statistics" }, 
+                    explanation: { ar: "يعرض إحصائيات عن أداء المعالجات.", en: "Displays statistics about processor performance." }, 
+                    usage: { ar: "mpstat [خيارات] [الفاصل] [عدد]", en: "mpstat [options] [interval] [count]" } 
+                },
+                { 
+                    command: "sar", 
+                    description: { ar: "جمع وتقرير إحصائيات النظام", en: "Collect and report system statistics" }, 
+                    explanation: { ar: "يجمع ويعرض إحصائيات عن أداء النظام.", en: "Collects and displays system performance statistics." }, 
+                    usage: { ar: "sar [خيارات] [الفاصل] [عدد]", en: "sar [options] [interval] [count]" } 
+                },
+                { 
+                    command: "lscpu", 
+                    description: { ar: "عرض معلومات المعالج", en: "Display CPU information" }, 
+                    explanation: { ar: "يعرض معلومات مفصلة عن بنية المعالج.", en: "Displays detailed information about CPU architecture." }, 
+                    usage: { ar: "lscpu [خيارات]", en: "lscpu [options]" } 
+                },
+                { 
+                    command: "lsblk", 
+                    description: { ar: "عرض معلومات الأجهزة التخزينية", en: "Display storage device information" }, 
+                    explanation: { ar: "يعرض معلومات عن أجهزة التخزين (أقراص، أقسام، إلخ).", en: "Displays information about storage devices (disks, partitions, etc.)." }, 
+                    usage: { ar: "lsblk [خيارات]", en: "lsblk [options]" } 
+                },
+                { 
+                    command: "lspci", 
+                    description: { ar: "عرض أجهزة PCI", en: "Display PCI devices" }, 
+                    explanation: { ar: "يعرض معلومات عن أجهزة PCI المتصلة بالنظام.", en: "Displays information about PCI devices connected to the system." }, 
+                    usage: { ar: "lspci [خيارات]", en: "lspci [options]" } 
+                },
+                { 
+                    command: "lsusb", 
+                    description: { ar: "عرض أجهزة USB", en: "Display USB devices" }, 
+                    explanation: { ar: "يعرض معلومات عن أجهزة USB المتصلة بالنظام.", en: "Displays information about USB devices connected to the system." }, 
+                    usage: { ar: "lsusb [خيارات]", en: "lsusb [options]" } 
+                },
+                { 
+                    command: "lsmod", 
+                    description: { ar: "عرض módلات النواة", en: "Display kernel modules" }, 
+                    explanation: { ar: "يعرض قائمة ب módلات النواة المحملة.", en: "Displays a list of loaded kernel modules." }, 
+                    usage: { ar: "lsmod", en: "lsmod" } 
+                },
+                { 
+                    command: "modinfo", 
+                    description: { ar: "عرض معلومات عن موديل النواة", en: "Display kernel module information" }, 
+                    explanation: { ar: "يعرض معلومات مفصلة عن موديل معين من موديلات النواة.", en: "Displays detailed information about a specific kernel module." }, 
+                    usage: { ar: "modinfo [خيارات] [الموديل]", en: "modinfo [options] [module]" } 
+                },
+                { 
+                    command: "insmod", 
+                    description: { ar: "إضافة موديل إلى النواة", en: "Insert module into kernel" }, 
+                    explanation: { ar: "يضيف موديل إلى نواة لينكس.", en: "Inserts a module into the Linux kernel." }, 
+                    usage: { ar: "insmod [خيارات] [الموديل]", en: "insmod [options] [module]" } 
+                },
+                { 
+                    command: "rmmod", 
+                    description: { ar: "إزالة موديل من النواة", en: "Remove module from kernel" }, 
+                    explanation: { ar: "يزيل موديل من نواة لينكس.", en: "Removes a module from the Linux kernel." }, 
+                    usage: { ar: "rmmod [خيارات] [الموديل]", en: "rmmod [options] [module]" } 
+                },
+                { 
+                    command: "modprobe", 
+                    description: { ar: "إضافة أو إزالة موديلات النواة", en: "Add or remove kernel modules" }, 
+                    explanation: { ar: "يضيف أو يزيل موديلات النواة مع الاعتماديات.", en: "Adds or removes kernel modules with dependencies." }, 
+                    usage: { ar: "modprobe [خيارات] [الموديل]", en: "modprobe [options] [module]" } 
+                },
+                { 
+                    command: "depmod", 
+                    description: { ar: "إنشاء قاعدة بيانات الاعتماديات", en: "Create dependency database" }, 
+                    explanation: { ar: "ينشئ قاعدة بيانات لاعتماديات موديلات النواة.", en: "Creates a dependency database for kernel modules." }, 
+                    usage: { ar: "depmod [خيارات]", en: "depmod [options]" } 
+                },
+                { 
+                    command: "sysctl", 
+                    description: { ar: "تهيئة parámetros النواة", en: "Configure kernel parameters" }, 
+                    explanation: { ar: "يعرض أو يغير parámetros النواة أثناء التشغيل.", en: "Displays or changes kernel parameters at runtime." }, 
+                    usage: { ar: "sysctl [خيارات] [المعامل]", en: "sysctl [options] [parameter]" } 
+                },
+                { 
+                    command: "service", 
+                    description: { ar: "تشغيل أو إيقاف الخدمات", en: "Start or stop services" }, 
+                    explanation: { ar: "يدير خدمات النظام (تشغيل، إوقف، إعادة تشغيل).", en: "Manages system services (start, stop, restart)." }, 
+                    usage: { ar: "service [اسم_الخدمة] [الإجراء]", en: "service [service_name] [action]" } 
+                },
+                { 
+                    command: "systemctl", 
+                    description: { ar: "إدارة systemd والخدمات", en: "Manage systemd and services" }, 
+                    explanation: { ar: "يدير النظام والخدمات في أنظمة systemd.", en: "Manages the system and services in systemd systems." }, 
+                    usage: { ar: "systemctl [خيارات] [الإجراء] [الخدمة]", en: "systemctl [options] [action] [service]" } 
+                },
+                { 
+                    command: "journalctl", 
+                    description: { ar: "عرض سجلات systemd", en: "Display systemd logs" }, 
+                    explanation: { ar: "يعرض سجلات systemd journal.", en: "Displays systemd journal logs." }, 
+                    usage: { ar: "journalctl [خيارات]", en: "journalctl [options]" } 
+                },
+                { 
+                    command: "shutdown", 
+                    description: { ar: "إيقاف أو إعادة تشغيل النظام", en: "Shutdown or restart system" }, 
+                    explanation: { ar: "يوقف أو يعيد تشغيل النظام.", en: "Shuts down or restarts the system." }, 
+                    usage: { ar: "shutdown [خيارات] [الوقت] [الرسالة]", en: "shutdown [options] [time] [message]" } 
+                },
+                { 
+                    command: "reboot", 
+                    description: { ar: "إعادة تشغيل النظام", en: "Restart system" }, 
+                    explanation: { ar: "يعيد تشغيل النظام.", en: "Restarts the system." }, 
+                    usage: { ar: "reboot [خيارات]", en: "reboot [options]" } 
+                },
+                { 
+                    command: "halt", 
+                    description: { ar: "إيقاف النظام", en: "Halt system" }, 
+                    explanation: { ar: "يوقف النظام.", en: "Halts the system." }, 
+                    usage: { ar: "halt [خيارات]", en: "halt [options]" } 
+                },
+                { 
+                    command: "poweroff", 
+                    description: { ar: "إيقاف النظام وإطفاء الطاقة", en: "Power off system" }, 
+                    explanation: { ar: "يوقف النظام ويطفئ الطاقة.", en: "Shuts down the system and powers it off." }, 
+                    usage: { ar: "poweroff [خيارات]", en: "poweroff [options]" } 
+                },
+                { 
+                    command: "runlevel", 
+                    description: { ar: "عرض مستوى التشغيل الحالي", en: "Display current runlevel" }, 
+                    explanation: { ar: "يعرض مستوى التشغيل الحالي للنظام.", en: "Displays the current system runlevel." }, 
+                    usage: { ar: "runlevel", en: "runlevel" } 
+                },
+                { 
+                    command: "init", 
+                    description: { ar: "تغيير مستوى التشغيل", en: "Change runlevel" }, 
+                    explanation: { ar: "يغير مستوى تشغيل النظام.", en: "Changes the system runlevel." }, 
+                    usage: { ar: "init [المستوى]", en: "init [level]" } 
+                }
+            ],
+            network: [
+                { 
+                    command: "ifconfig", 
+                    description: { ar: "تهيئة و عرض واجهات الشبكة", en: "Configure and display network interfaces" }, 
+                    explanation: { ar: "يعرض ويهيئ واجهات الشبكة (مهمل لصالح ip).", en: "Displays and configures network interfaces (deprecated in favor of ip)." }, 
+                    usage: { ar: "ifconfig [الواجهة] [خيارات]", en: "ifconfig [interface] [options]" } 
+                },
+                { 
+                    command: "ip", 
+                    description: { ar: "إظهار/تعديل عناوين IP، routing، إلخ", en: "Show/manipulate IP addresses, routing, etc." }, 
+                    explanation: { ar: "أداة متعددة الاستخدامات لإدارة الشبكات في لينكس.", en: "A versatile tool for network management in Linux." }, 
+                    usage: { ar: "ip [خيارات] [كائن] [أمر]", en: "ip [options] [object] [command]" } 
+                },
+                { 
+                    command: "ping", 
+                    description: { ar: "فحص اتصال الشبكة", en: "Check network connectivity" }, 
+                    explanation: { ar: "يرسل حزم ICMP Echo Request لفحص اتصال الشبكة.", en: "Sends ICMP Echo Request packets to check network connectivity." }, 
+                    usage: { ar: "ping [خيارات] [الهدف]", en: "ping [options] [target]" } 
+                },
+                { 
+                    command: "traceroute", 
+                    description: { ar: "تتبع مسار الحزم في الشبكة", en: "Trace packet route in network" }, 
+                    explanation: { ar: "يتتبع المسار الذي تسلكه الحزم للوصول إلى الوجهة.", en: "Traces the route packets take to reach the destination." }, 
+                    usage: { ar: "traceroute [خيارات] [الهدف]", en: "traceroute [options] [target]" } 
+                },
+                { 
+                    command: "netstat", 
+                    description: { ar: "عرض إحصائيات الشبكة", en: "Display network statistics" }, 
+                    explanation: { ar: "يعرض اتصالات الشبكة، جداول التوجيه، إحصائيات الواجهات، إلخ.", en: "Displays network connections, routing tables, interface statistics, etc." }, 
+                    usage: { ar: "netstat [خيارات]", en: "netstat [options]" } 
+                },
+                { 
+                    command: "ss", 
+                    description: { ar: "عرض إحصائيات المقابس", en: "Display socket statistics" }, 
+                    explanation: { ar: "يعرض معلومات عن المقابس (بديل أكثر حداثة لـ netstat).", en: "Displays information about sockets (modern replacement for netstat)." }, 
+                    usage: { ar: "ss [خيارات]", en: "ss [options]" } 
+                },
+                { 
+                    command: "dig", 
+                    description: { ar: "استعلام DNS", en: "DNS lookup utility" }, 
+                    explanation: { ar: "يستعلم عن خوادم أسماء النطاقات (DNS).", en: "Queries DNS name servers." }, 
+                    usage: { ar: "dig [خيارات] [النطاق]", en: "dig [options] [domain]" } 
+                },
+                { 
+                    command: "nslookup", 
+                    description: { ar: "استعلام DNS (أداة قديمة)", en: "DNS lookup (older tool)" }, 
+                    explanation: { ar: "يستعلم عن خوادم أسماء النطاقات (أداة قديمة لصالح dig).", en: "Queries DNS name servers (older tool, use dig instead)." }, 
+                    usage: { ar: "nslookup [النطاق]", en: "nslookup [domain]" } 
+                },
+                { 
+                    command: "host", 
+                    description: { ar: "البحث عن نطاق DNS", en: "DNS lookup for domain" }, 
+                    explanation: { ar: "يبحث عن نطاق في DNS ويعيد عنوان IP.", en: "Looks up a domain in DNS and returns the IP address." }, 
+                    usage: { ar: "host [خيارات] [النطاق]", en: "host [options] [domain]" } 
+                },
+                { 
+                    command: "whois", 
+                    description: { ar: "استعلام whois", en: "WHOIS lookup" }, 
+                    explanation: { ar: "يستعلم عن معلومات whois للنطاق.", en: "Queries WHOIS information for a domain." }, 
+                    usage: { ar: "whois [خيارات] [النطاق]", en: "whois [options] [domain]" } 
+                },
+                { 
+                    command: "route", 
+                    description: { ar: "عرض/تعديل جدول التوجيه", en: "Display/manipulate routing table" }, 
+                    explanation: { ar: "يعرض أو يعدل جدول توجيه IP (مهمل لصالح ip route).", en: "Displays or manipulates IP routing table (deprecated in favor of ip route)." }, 
+                    usage: { ar: "route [خيارات]", en: "route [options]" } 
+                },
+                { 
+                    command: "arp", 
+                    description: { ar: "عرض/تعديل جدول ARP", en: "Display/manipulate ARP table" }, 
+                    explanation: { ar: "يعرض أو يعدل جدول ARP للنظام.", en: "Displays or manipulates the system's ARP table." }, 
+                    usage: { ar: "arp [خيارات]", en: "arp [options]" } 
+                },
+                { 
+                    command: "iwconfig", 
+                    description: { ar: "تهيئة الواجهات اللاسلكية", en: "Configure wireless interfaces" }, 
+                    explanation: { ar: "يهيئ الواجهات اللاسلكية (مهمل لصالح iw).", en: "Configures wireless interfaces (deprecated in favor of iw)." }, 
+                    usage: { ar: "iwconfig [الواجهة] [خيارات]", en: "iwconfig [interface] [options]" } 
+                },
+                { 
+                    command: "iw", 
+                    description: { ar: "إدارة الواجهات اللاسلكية", en: "Manage wireless interfaces" }, 
+                    explanation: { ar: "أداة حديثة لإدارة الواجهات اللاسلكية.", en: "Modern tool for managing wireless interfaces." }, 
+                    usage: { ar: "iw [خيارات] [الواجهة] [أمر]", en: "iw [options] [interface] [command]" } 
+                },
+                { 
+                    command: "curl", 
+                    description: { ar: "نقل بيانات من/إلى خادم", en: "Transfer data from/to server" }, 
+                    explanation: { ar: "ينقل بيانات من أو إلى خادم باستخدام مختلف البروتوكولات.", en: "Transfers data from or to a server using various protocols." }, 
+                    usage: { ar: "curl [خيارات] [URL]", en: "curl [options] [URL]" } 
+                },
+                { 
+                    command: "wget", 
+                    description: { ar: "تنزيل ملفات من الويب", en: "Download files from web" }, 
+                    explanation: { ar: "ينزيل ملفات من الإنترنت.", en: "Downloads files from the internet." }, 
+                    usage: { ar: "wget [خيارات] [URL]", en: "wget [options] [URL]" } 
+                },
+                { 
+                    command: "ssh", 
+                    description: { ar: "اتصال آمن بخادم بعيد", en: "Secure connection to remote server" }, 
+                    explanation: { ar: "يتصل بخادم بعيد باستخدام بروتوكول SSH الآمن.", en: "Connects to a remote server using the secure SSH protocol." }, 
+                    usage: { ar: "ssh [خيارات] [المستخدم@]المضيف", en: "ssh [options] [user@]host" } 
+                },
+                { 
+                    command: "scp", 
+                    description: { ar: "نسخ ملفات عبر SSH", en: "Copy files over SSH" }, 
+                    explanation: { ar: "ينسخ ملفات بين أنظمة باستخدام SSH.", en: "Copies files between systems using SSH." }, 
+                    usage: { ar: "scp [خيارات] [المصدر] [الوجهة]", en: "scp [options] [source] [destination]" } 
+                },
+                { 
+                    command: "sftp", 
+                    description: { ar: "نقل ملفات عبر FTP آمن", en: "Transfer files over secure FTP" }, 
+                    explanation: { ar: "ينقل ملفات باستخدام FTP آمن (عبر SSH).", en: "Transfers files using secure FTP (over SSH)." }, 
+                    usage: { ar: "sftp [خيارات] [المستخدم@]المضيف", en: "sftp [options] [user@]host" } 
+                },
+                { 
+                    command: "rsync", 
+                    description: { ar: "مزامنة الملفات", en: "Synchronize files" }, 
+                    explanation: { ar: "مزامنة الملفات بين أنظمة محلية أو بعيدة.", en: "Synchronizes files between local or remote systems." }, 
+                    usage: { ar: "rsync [خيارات] [المصدر] [الوجهة]", en: "rsync [options] [source] [destination]" } 
+                },
+                { 
+                    command: "telnet", 
+                    description: { ar: "اتصال بخادم باستخدام Telnet", en: "Connect to server using Telnet" }, 
+                    explanation: { ar: "يتصل بخادم باستخدام بروتوكول Telnet (غير آمن).", en: "Connects to a server using the Telnet protocol (insecure)." }, 
+                    usage: { ar: "telnet [خيارات] [المضيف] [المنفذ]", en: "telnet [options] [host] [port]" } 
+                },
+                { 
+                    command: "nc", 
+                    description: { ar: "أداة netcat للشبكات", en: "Netcat networking tool" }, 
+                    explanation: { ar: "أداة متعددة الاستخدامات للتعامل مع اتصالات TCP/UDP.", en: "Versatile tool for handling TCP/UDP connections." }, 
+                    usage: { ar: "nc [خيارات] [المضيف] [المنفذ]", en: "nc [options] [host] [port]" } 
+                },
+                { 
+                    command: "nmap", 
+                    description: { ar: "مسح الشبكات واكتشاف الثغرات", en: "Network scanning and vulnerability detection" }, 
+                    explanation: { ar: "يستخدم لمسح الشبكات واكتشاف الثغرات.", en: "Used for network scanning and vulnerability detection." }, 
+                    usage: { ar: "nmap [خيارات] [الهدف]", en: "nmap [options] [target]" } 
+                },
+                { 
+                    command: "tcpdump", 
+                    description: { ar: "تحليل حركة الشبكة", en: "Analyze network traffic" }, 
+                    explanation: { ar: "يلتقط ويحلل حركة الشبكة.", en: "Captures and analyzes network traffic." }, 
+                    usage: { ar: "tcpdump [خيارات] [التعبير]", en: "tcpdump [options] [expression]" } 
+                },
+                { 
+                    command: "iftop", 
+                    description: { ar: "عرض استخدام النطاق الترددي", en: "Display bandwidth usage" }, 
+                    explanation: { ar: "يعرض استخدام النطاق الترددي للشبكة.", en: "Displays network bandwidth usage." }, 
+                    usage: { ar: "iftop [خيارات]", en: "iftop [options]" } 
+                },
+                { 
+                    command: "iptables", 
+                    description: { ar: "جدار حماية لينكس", en: "Linux firewall" }, 
+                    explanation: { ar: "يدير قواعد جدار حماية لينكس.", en: "Manages Linux firewall rules." }, 
+                    usage: { ar: "iptables [خيارات] [السلسلة] [القاعدة]", en: "iptables [options] [chain] [rule]" } 
+                },
+                { 
+                    command: "ufw", 
+                    description: { ar: "جدار حماية بسيط", en: "Simple firewall" }, 
+                    explanation: { ar: "واجهة بسيطة لإدارة iptables.", en: "Simple interface for managing iptables." }, 
+                    usage: { ar: "ufw [خيارات] [القاعدة]", en: "ufw [options] [rule]" } 
+                },
+                { 
+                    command: "firewalld", 
+                    description: { ar: "جدار حماية ديناميكي", en: "Dynamic firewall" }, 
+                    explanation: { ar: "جدار حماية ديناميكي لأنظمة لينكس الحديثة.", en: "Dynamic firewall for modern Linux systems." }, 
+                    usage: { ar: "firewall-cmd [خيارات]", en: "firewall-cmd [options]" } 
+                }
+            ],
+            search: [
+                { 
+                    command: "find", 
+                    description: { ar: "البحث عن الملفات في الدلائل", en: "Search for files in directories" }, 
+                    explanation: { ar: "يبحث عن الملفات في هيكل الدلائل بناء على معايير مختلفة.", en: "Searches for files in directory structure based on various criteria." }, 
+                    usage: { ar: "find [مسار] [خيارات] [الإجراء]", en: "find [path] [options] [action]" } 
+                },
+                { 
+                    command: "locate", 
+                    description: { ar: "البحث السريع عن الملفات", en: "Quick file search" }, 
+                    explanation: { ar: "يبحث بسرعة عن الملفات باستخدام قاعدة بيانات محدثة.", en: "Quickly searches for files using an updated database." }, 
+                    usage: { ar: "locate [خيارات] [النمط]", en: "locate [options] [pattern]" } 
+                },
+                { 
+                    command: "which", 
+                    description: { ar: "إيجاد موقع الأمر القابل للتنفيذ", en: "Find location of executable command" }, 
+                    explanation: { ar: "يعثر على الموقع الكامل للأمر القابل للتنفيذ.", en: "Finds the full location of an executable command." }, 
+                    usage: { ar: "which [اسم_الأمر]", en: "which [command_name]" } 
+                },
+                { 
+                    command: "whereis", 
+                    description: { ar: "تحديد موقع الأمر وملف المصدر والدليل", en: "Locate command, source file, and manual" }, 
+                    explanation: { ar: "يعثر على موقع الأمر، ملف المصدر، والصفحة الدليلية.", en: "Locates the command, source file, and manual page." }, 
+                    usage: { ar: "whereis [خيارات] [اسم_الأمر]", en: "whereis [options] [command_name]" } 
+                },
+                { 
+                    command: "type", 
+                    description: { ar: "تحديد نوع الأمر", en: "Determine command type" }, 
+                    explanation: { ar: "يحدد كيف سيتم تفسير الأمر (مضمن، دالة، أمر خارجي، إلخ).", en: "Determines how a command will be interpreted (built-in, function, external, etc.)." }, 
+                    usage: { ar: "type [اسم_الأمر]", en: "type [command_name]" } 
+                },
+                { 
+                    command: "grep", 
+                    description: { ar: "البحث عن نمط في الملفات", en: "Search for pattern in files" }, 
+                    explanation: { ar: "يبحث عن نمط (نص أو تعبير منتظم) في الملفات.", en: "Searches for a pattern (text or regular expression) in files." }, 
+                    usage: { ar: "grep [خيارات] [النمط] [الملفات]", en: "grep [options] [pattern] [files]" } 
+                },
+                { 
+                    command: "ack", 
+                    description: { ar: "أداة بحث للمبرمجين", en: "Search tool for programmers" }, 
+                    explanation: { ar: "أداة بحث سريعة للمبرمجين، بديل محسن لـ grep.", en: "Fast search tool for programmers, enhanced alternative to grep." }, 
+                    usage: { ar: "ack [خيارات] [النمط] [الملفات]", en: "ack [options] [pattern] [files]" } 
+                },
+                { 
+                    command: "ag", 
+                    description: { ar: "The Silver Searcher - بحث سريع", en: "The Silver Searcher - fast search" }, 
+                    explanation: { ar: "أداة بحث سريعة مشابهة لـ ack ولكن أسرع.", en: "Fast search tool similar to ack but faster." }, 
+                    usage: { ar: "ag [خيارات] [النمط] [المسار]", en: "ag [options] [pattern] [path]" } 
+                },
+                { 
+                    command: "rg", 
+                    description: { ar: "Ripgrep - بحث سريع", en: "Ripgrep - fast search" }, 
+                    explanation: { ar: "أداة بحث سريعة تستخدم Rust، أسرع من ag وack.", en: "Fast search tool using Rust, faster than ag and ack." }, 
+                    usage: { ar: "rg [خيارات] [النمط] [المسار]", en: "rg [options] [pattern] [path]" } 
+                },
+                { 
+                    command: "sed", 
+                    description: { ar: "محرر التيار لل البحث والاستبدال", en: "Stream editor for search and replace" }, 
+                    explanation: { ar: "يستخدم للبحث عن أنماط واستبدالها في الملفات أو التيار.", en: "Used for searching and replacing patterns in files or streams." }, 
+                    usage: { ar: "sed [خيارات] [الأوامر] [الملف]", en: "sed [options] [commands] [file]" } 
+                },
+                { 
+                    command: "awk", 
+                    description: { ar: "لغة للبحث ومعالجة النصوص", en: "Language for searching and processing text" }, 
+                    explanation: { ar: "لغة برمجة قوية للبحث في النصوص ومعالجتها.", en: "Powerful programming language for searching and processing text." }, 
+                    usage: { ar: "awk [خيارات] [النمط] [الإجراء] [الملف]", en: "awk [options] [pattern] [action] [file]" } 
+                },
+                { 
+                    command: "cut", 
+                    description: { ar: "استخراج أقسام من كل سطر", en: "Extract sections from each line" }, 
+                    explanation: { ar: "يقطع أقساماً محددة من كل سطر في الملف.", en: "Cuts specific sections from each line in a file." }, 
+                    usage: { ar: "cut [خيارات] [الملف]", en: "cut [options] [file]" } 
+                },
+                { 
+                    command: "sort", 
+                    description: { ar: "ترتيب النتائج", en: "Sort results" }, 
+                    explanation: { ar: "يرتب الأسطر في الملف أو المدخل أبجدياً أو رقمياً.", en: "Sorts lines in a file or input alphabetically or numerically." }, 
+                    usage: { ar: "sort [خيارات] [الملف]", en: "sort [options] [file]" } 
+                },
+                { 
+                    command: "uniq", 
+                    description: { ar: "تصفية أو عد الأسطر المكررة", en: "Filter or count duplicate lines" }, 
+                    explanation: { ar: "يزيل أو يعد الأسطر المتتالية المكررة.", en: "Removes or counts consecutive duplicate lines." }, 
+                    usage: { ar: "uniq [خيارات] [الملف]", en: "uniq [options] [file]" } 
+                },
+                { 
+                    command: "comm", 
+                    description: { ar: "مقارنة ملفين مصنفين", en: "Compare sorted files" }, 
+                    explanation: { ar: "تقارنة ملفين مصنفين سطراً سطراً.", en: "Compares two sorted files line by line." }, 
+                    usage: { ar: "comm [خيارات] [الملف1] [الملف2]", en: "comm [options] [file1] [file2]" } 
+                },
+                { 
+                    command: "diff", 
+                    description: { ar: "مقارنة ملفين وإظهار الفروق", en: "Compare files and show differences" }, 
+                    explanation: { ar: "يقارن بين ملفين ويظهر الفروق بينهما.", en: "Compares two files and shows the differences between them." }, 
+                    usage: { ar: "diff [خيارات] [الملف1] [الملف2]", en: "diff [options] [file1] [file2]" } 
+                },
+                { 
+                    command: "cmp", 
+                    description: { ar: "مقارنة ملفين بايتاً بايتاً", en: "Compare files byte by byte" }, 
+                    explanation: { ar: "يقارن بين ملفين بايتاً بايتاً ويظهر أول اختلاف.", en: "Compares two files byte by byte and shows the first difference." }, 
+                    usage: { ar: "cmp [خيارات] [الملف1] [الملف2]", en: "cmp [options] [file1] [file2]" } 
+                },
+                { 
+                    command: "md5sum", 
+                    description: { ar: "فحص MD5 checksum", en: "Check MD5 checksum" }, 
+                    explanation: { ar: "يحسب ويفحص تجزئة MD5 للملفات.", en: "Calculates and checks MD5 hash of files." }, 
+                    usage: { ar: "md5sum [خيارات] [الملف]", en: "md5sum [options] [file]" } 
+                },
+                { 
+                    command: "sha1sum", 
+                    description: { ar: "فحص SHA1 checksum", en: "Check SHA1 checksum" }, 
+                    explanation: { ar: "يحسب ويفحص تجزئة SHA1 للملفات.", en: "Calculates and checks SHA1 hash of files." }, 
+                    usage: { ar: "sha1sum [خيارات] [الملف]", en: "sha1sum [options] [file]" } 
+                },
+                { 
+                    command: "sha256sum", 
+                    description: { ar: "فحص SHA256 checksum", en: "Check SHA256 checksum" }, 
+                    explanation: { ar: "يحسب ويفحص تجزئة SHA256 للملفات.", en: "Calculates and checks SHA256 hash of files." }, 
+                    usage: { ar: "sha256sum [خيارات] [الملف]", en: "sha256sum [options] [file]" } 
+                },
+                { 
+                    command: "strings", 
+                    description: { ar: "عرض السلاسل النصية في الملفات", en: "Display text strings in files" }, 
+                    explanation: { ar: "يعرض السلاسل النصية القابلة للطباعة في الملفات الثنائية.", en: "Displays printable text strings in binary files." }, 
+                    usage: { ar: "strings [خيارات] [الملف]", en: "strings [options] [file]" } 
+                },
+                { 
+                    command: "file", 
+                    description: { ar: "تحديد نوع الملف", en: "Determine file type" }, 
+                    explanation: { ar: "يحدد نوع الملف بناء على محتواه.", en: "Determines file type based on its content." }, 
+                    usage: { ar: "file [خيارات] [الملف]", en: "file [options] [file]" } 
+                },
+                { 
+                    command: "stat", 
+                    description: { ar: "عرض معلومات مفصلة عن الملف", en: "Display detailed file information" }, 
+                    explanation: { ar: "يعرض معلومات مفصلة عن الملف بما في ذلك حجمه، صلاحياته، وأوقات الوصول.", en: "Displays detailed information about a file including its size, permissions, and access times." }, 
+                    usage: { ar: "stat [خيارات] [الملف]", en: "stat [options] [file]" } 
+                },
+                { 
+                    command: "touch", 
+                    description: { ar: "تغيير أوقات الملف", en: "Change file times" }, 
+                    explanation: { ar: "يغير أوقات الوصول والتعديل للملف، أو ينشئ ملفاً جديداً.", en: "Changes file access and modification times, or creates a new file." }, 
+                    usage: { ar: "touch [خيارات] [الملف]", en: "touch [options] [file]" } 
+                },
+                { 
+                    command: "updatedb", 
+                    description: { ar: "تحديث قاعدة بيانات locate", en: "Update locate database" }, 
+                    explanation: { ar: "يحدث قاعدة بيانات locate المستخدمة في البحث السريع.", en: "Updates the locate database used for quick searching." }, 
+                    usage: { ar: "updatedb [خيارات]", en: "updatedb [options]" } 
+                },
+                { 
+                    command: "xargs", 
+                    description: { ar: "بناء وتنفيذ أوامر من المدخل", en: "Build and execute commands from input" }, 
+                    explanation: { ar: "يبني أوامر من المدخل القياسي وينفذها.", en: "Builds commands from standard input and executes them." }, 
+                    usage: { ar: "xargs [خيارات] [الأمر]", en: "xargs [options] [command]" } 
+                },
+                { 
+                    command: "fd", 
+                    description: { ar: "بديل سريع وبسيط لـ find", en: "Fast and simple alternative to find" }, 
+                    explanation: { ar: "أداة بحث عن الملفات سريعة وسهلة الاستخدام.", en: "Fast and easy-to-use file search tool." }, 
+                    usage: { ar: "fd [خيارات] [النمط] [المسار]", en: "fd [options] [pattern] [path]" } 
+                },
+                { 
+                    command: "fzf", 
+                    description: { ar: "أداة تصفية سريعة للغاية", en: "Extremely fast filter tool" }, 
+                    explanation: { ar: "أداة تصفية عامة للغاية للبحث التفاعلي.", en: "Very general-purpose filter for interactive search." }, 
+                    usage: { ar: "fzf [خيارات]", en: "fzf [options]" } 
+                },
+                { 
+                    command: "tree", 
+                    description: { ar: "عرض المحتويات على شكل شجرة", en: "Display contents as tree" }, 
+                    explanation: { ar: "يعرض محتويات الدلائل على شكل شجرة.", en: "Displays directory contents as a tree." }, 
+                    usage: { ar: "tree [خيارات] [المسار]", en: "tree [options] [path]" } 
+                }
+            ],
+            compression: [
+                { 
+                    command: "tar", 
+                    description: { ar: "أرشفة الملفات", en: "Archive files" }, 
+                    explanation: { ar: "يجمع ملفات متعددة في أرشيف واحد.", en: "Combines multiple files into a single archive." }, 
+                    usage: { ar: "tar [خيارات] [الملف] [الملفات]", en: "tar [options] [file] [files]" } 
+                },
+                { 
+                    command: "gzip", 
+                    description: { ar: "ضغط الملفات باستخدام gzip", en: "Compress files using gzip" }, 
+                    explanation: { ar: "يضغط الملفات باستخدام خوارزمية gzip.", en: "Compresses files using gzip algorithm." }, 
+                    usage: { ar: "gzip [خيارات] [الملف]", en: "gzip [options] [file]" } 
+                },
+                { 
+                    command: "gunzip", 
+                    description: { ar: "فك ضغط الملفات المضغوطة بـ gzip", en: "Decompress gzip compressed files" }, 
+                    explanation: { ar: "يفك ضغط الملفات المضغوطة باستخدام gzip.", en: "Decompresses files compressed with gzip." }, 
+                    usage: { ar: "gunzip [خيارات] [الملف]", en: "gunzip [options] [file]" } 
+                },
+                { 
+                    command: "bzip2", 
+                    description: { ar: "ضغط الملفات باستخدام bzip2", en: "Compress files using bzip2" }, 
+                    explanation: { ar: "يضغط الملفات باستخدام خوارزمية bzip2 (أفضل ضغط من gzip).", en: "Compresses files using bzip2 algorithm (better compression than gzip)." }, 
+                    usage: { ar: "bzip2 [خيارات] [الملف]", en: "bzip2 [options] [file]" } 
+                },
+                { 
+                    command: "bunzip2", 
+                    description: { ar: "فك ضغط الملفات المضغوطة بـ bzip2", en: "Decompress bzip2 compressed files" }, 
+                    explanation: { ar: "يفك ضغط الملفات المضغوطة باستخدام bzip2.", en: "Decompresses files compressed with bzip2." }, 
+                    usage: { ar: "bunzip2 [خيارات] [الملف]", en: "bunzip2 [options] [file]" } 
+                },
+                { 
+                    command: "xz", 
+                    description: { ar: "ضغط الملفات باستخدام xz", en: "Compress files using xz" }, 
+                    explanation: { ar: "يضغط الملفات باستخدام خوارزمية xz (ضغط عالي جداً).", en: "Compresses files using xz algorithm (very high compression)." }, 
+                    usage: { ar: "xz [خيارات] [الملف]", en: "xz [options] [file]" } 
+                },
+                { 
+                    command: "unxz", 
+                    description: { ar: "فك ضغط الملفات المضغوطة بـ xz", en: "Decompress xz compressed files" }, 
+                    explanation: { ar: "يفك ضغط الملفات المضغوطة باستخدام xz.", en: "Decompresses files compressed with xz." }, 
+                    usage: { ar: "unxz [خيارات] [الملف]", en: "unxz [options] [file]" } 
+                },
+                { 
+                    command: "zip", 
+                    description: { ar: "ضغط الملفات إلى أرشيف zip", en: "Compress files to zip archive" }, 
+                    explanation: { ar: "ينشئ أرشيف مضغوط بصيغة zip.", en: "Creates a compressed archive in zip format." }, 
+                    usage: { ar: "zip [خيارات] [الملف] [الملفات]", en: "zip [options] [file] [files]" } 
+                },
+                { 
+                    command: "unzip", 
+                    description: { ar: "فك ضغط أرشيفات zip", en: "Decompress zip archives" }, 
+                    explanation: { ar: "يفك ضغط الملفات المضغوطة بصيغة zip.", en: "Decompresses files compressed in zip format." }, 
+                    usage: { ar: "unzip [خيارات] [الملف]", en: "unzip [options] [file]" } 
+                },
+                { 
+                    command: "7z", 
+                    description: { ar: "ضغط وفك ضغط باستخدام 7-Zip", en: "Compress and decompress using 7-Zip" }, 
+                    explanation: { ar: "أداة ضغط وفك ضغط تدعم العديد من الصيغ.", en: "Compression and decompression tool supporting many formats." }, 
+                    usage: { ar: "7z [خيارات] [الملف] [الملفات]", en: "7z [options] [file] [files]" } 
+                },
+                { 
+                    command: "rar", 
+                    description: { ar: "ضغط الملفات إلى أرشيف rar", en: "Compress files to rar archive" }, 
+                    explanation: { ar: "ينشئ أرشيف مضغوط بصيغة rar.", en: "Creates a compressed archive in rar format." }, 
+                    usage: { ar: "rar [خيارات] [الملف] [الملفات]", en: "rar [options] [file] [files]" } 
+                },
+                { 
+                    command: "unrar", 
+                    description: { ar: "فك ضغط أرشيفات rar", en: "Decompress rar archives" }, 
+                    explanation: { ar: "يفك ضغط الملفات المضغوطة بصيغة rar.", en: "Decompresses files compressed in rar format." }, 
+                    usage: { ar: "unrar [خيارات] [الملف]", en: "unrar [options] [file]" } 
+                },
+                { 
+                    command: "ar", 
+                    description: { ar: "إنشاء أرشيفات static libraries", en: "Create static library archives" }, 
+                    explanation: { ar: "ينشئ ويعدل أرشيفات static libraries.", en: "Creates and modifies static library archives." }, 
+                    usage: { ar: "ar [خيارات] [الأرشيف] [الملفات]", en: "ar [options] [archive] [files]" } 
+                },
+                { 
+                    command: "cpio", 
+                    description: { ar: "أرشفة الملفات بنسخ المدخل/المخرج", en: "Archive files by copying input/output" }, 
+                    explanation: { ar: "ينسخ الملفات من وإلى الأرشيفات.", en: "Copies files to and from archives." }, 
+                    usage: { ar: "cpio [خيارات]", en: "cpio [options]" } 
+                },
+                { 
+                    command: "dump", 
+                    description: { ar: "نسخ احتياطي لنظام الملفات", en: "Backup file system" }, 
+                    explanation: { ar: "ينشئ نسخة احتياطية لنظام الملفات.", en: "Creates a backup of a file system." }, 
+                    usage: { ar: "dump [خيارات] [الملف]", en: "dump [options] [file]" } 
+                },
+                { 
+                    command: "restore", 
+                    description: { ar: "استعادة نسخة احتياطية", en: "Restore backup" }, 
+                    explanation: { ar: "يستعيد نسخة احتياطية تم إنشاؤها بواسطة dump.", en: "Restores a backup created by dump." }, 
+                    usage: { ar: "restore [خيارات] [الملف]", en: "restore [options] [file]" } 
+                },
+                { 
+                    command: "dd", 
+                    description: { ar: "تحويل ونسخ الملفات", en: "Convert and copy files" }, 
+                    explanation: { ar: "ينسخ و يحول الملفات بطرق متعددة.", en: "Copies and converts files in various ways." }, 
+                    usage: { ar: "dd [خيارات]", en: "dd [options]" } 
+                },
+                { 
+                    command: "zcat", 
+                    description: { ar: "عرض محتوى الملفات المضغوطة", en: "Display content of compressed files" }, 
+                    explanation: { ar: "يعرض محتوى الملفات المضغوطة باستخدام gzip.", en: "Displays content of files compressed with gzip." }, 
+                    usage: { ar: "zcat [خيارات] [الملف]", en: "zcat [options] [file]" } 
+                },
+                { 
+                    command: "zless", 
+                    description: { ar: "عرض محتوى الملفات المضغوطة صفحة بصفحة", en: "Display compressed file content page by page" }, 
+                    explanation: { ar: "يعرض محتوى الملفات المضغوطة باستخدام gzip صفحة بصفحة.", en: "Displays content of gzip compressed files page by page." }, 
+                    usage: { ar: "zless [خيارات] [الملف]", en: "zless [options] [file]" } 
+                },
+                { 
+                    command: "zmore", 
+                    description: { ar: "عرض محتوى الملفات المضغوطة صفحة بصفحة", en: "Display compressed file content page by page" }, 
+                    explanation: { ar: "يعرض محتوى الملفات المضغوطة باستخدام gzip صفحة بصفحة.", en: "Displays content of gzip compressed files page by page." }, 
+                    usage: { ar: "zmore [خيارات] [الملف]", en: "zmore [options] [file]" } 
+                },
+                { 
+                    command: "bzcat", 
+                    description: { ar: "عرض محتوى الملفات المضغوطة بـ bzip2", en: "Display content of bzip2 compressed files" }, 
+                    explanation: { ar: "يعرض محتوى الملفات المضغوطة باستخدام bzip2.", en: "Displays content of files compressed with bzip2." }, 
+                    usage: { ar: "bzcat [خيارات] [الملف]", en: "bzcat [options] [file]" } 
+                },
+                { 
+                    command: "bzless", 
+                    description: { ar: "عرض محتوى الملفات المضغوطة بـ bzip2 صفحة بصفحة", en: "Display bzip2 compressed file content page by page" }, 
+                    explanation: { ar: "يعرض محتوى الملفات المضغوطة باستخدام bzip2 صفحة بصفحة.", en: "Displays content of bzip2 compressed files page by page." }, 
+                    usage: { ar: "bzless [خيارات] [الملف]", en: "bzless [options] [file]" } 
+                },
+                { 
+                    command: "bzmore", 
+                    description: { ar: "عرض محتوى الملفات المضغوطة بـ bzip2 صفحة بصفحة", en: "Display bzip2 compressed file content page by page" }, 
+                    explanation: { ar: "يعرض محتوى الملفات المضغوطة باستخدام bzip2 صفحة بصفحة.", en: "Displays content of bzip2 compressed files page by page." }, 
+                    usage: { ar: "bzmore [خيارات] [الملف]", en: "bzmore [options] [file]" } 
+                },
+                { 
+                    command: "xzcat", 
+                    description: { ar: "عرض محتوى الملفات المضغوطة بـ xz", en: "Display content of xz compressed files" }, 
+                    explanation: { ar: "يعرض محتوى الملفات المضغوطة باستخدام xz.", en: "Displays content of files compressed with xz." }, 
+                    usage: { ar: "xzcat [خيارات] [الملف]", en: "xzcat [options] [file]" } 
+                },
+                { 
+                    command: "xzless", 
+                    description: { ar: "عرض محتوى الملفات المضغوطة بـ xz صفحة بصفحة", en: "Display xz compressed file content page by page" }, 
+                    explanation: { ar: "يعرض محتوى الملفات المضغوطة باستخدام xz صفحة بصفحة.", en: "Displays content of xz compressed files page by page." }, 
+                    usage: { ar: "xzless [خيارات] [الملف]", en: "xzless [options] [file]" } 
+                },
+                { 
+                    command: "xzmore", 
+                    description: { ar: "عرض محتوى الملفات المضغوطة بـ xz صفحة بصفحة", en: "Display xz compressed file content page by page" }, 
+                    explanation: { ar: "يعرض محتوى الملفات المضغوطة باستخدام xz صفحة بصفحة.", en: "Displays content of xz compressed files page by page." }, 
+                    usage: { ar: "xzmore [خيارات] [الملف]", en: "xzmore [options] [file]" } 
+                },
+                { 
+                    command: "lzma", 
+                    description: { ar: "ضغط الملفات باستخدام LZMA", en: "Compress files using LZMA" }, 
+                    explanation: { ar: "يضغط الملفات باستخدام خوارزمية LZMA.", en: "Compresses files using LZMA algorithm." }, 
+                    usage: { ar: "lzma [خيارات] [الملف]", en: "lzma [options] [file]" } 
+                },
+                { 
+                    command: "unlzma", 
+                    description: { ar: "فك ضغط الملفات المضغوطة بـ LZMA", en: "Decompress LZMA compressed files" }, 
+                    explanation: { ar: "يفك ضغط الملفات المضغوطة باستخدام LZMA.", en: "Decompresses files compressed with LZMA." }, 
+                    usage: { ar: "unlzma [خيارات] [الملف]", en: "unlzma [options] [file]" } 
+                },
+                { 
+                    command: "lzcat", 
+                    description: { ar: "عرض محتوى الملفات المضغوطة بـ LZMA", en: "Display content of LZMA compressed files" }, 
+                    explanation: { ar: "يعرض محتوى الملفات المضغوطة باستخدام LZMA.", en: "Displays content of files compressed with LZMA." }, 
+                    usage: { ar: "lzcat [خيارات] [الملف]", en: "lzcat [options] [file]" } 
+                }
+            ],
+            packages: [
+                { 
+                    command: "apt", 
+                    description: { ar: "أداة إدارة الحزم في دبيان/أوبنتو", en: "Package management tool in Debian/Ubuntu" }, 
+                    explanation: { ar: "أداة عالية المستوى لإدارة الحزم في توزيعات دبيان وأوبنتو.", en: "High-level package management tool in Debian and Ubuntu distributions." }, 
+                    usage: { ar: "apt [خيارات] [أمر] [حزمة]", en: "apt [options] [command] [package]" } 
+                },
+                { 
+                    command: "apt-get", 
+                    description: { ar: "أداة إدارة الحزم في دبيان/أوبنتو", en: "Package management tool in Debian/Ubuntu" }, 
+                    explanation: { ar: "أداة إدارة الحزم الأساسية في توزيعات دبيان وأوبنتو.", en: "Basic package management tool in Debian and Ubuntu distributions." }, 
+                    usage: { ar: "apt-get [خيارات] [أمر] [حزمة]", en: "apt-get [options] [command] [package]" } 
+                },
+                { 
+                    command: "apt-cache", 
+                    description: { ar: "البحث في مخزن الحزم", en: "Search package repository" }, 
+                    explanation: { ar: "يبحث في مخزن الحزم لمعلومات عن الحزم المتاحة.", en: "Searches package repository for information about available packages." }, 
+                    usage: { ar: "apt-cache [خيارات] [أمر] [حزمة]", en: "apt-cache [options] [command] [package]" } 
+                },
+                { 
+                    command: "dpkg", 
+                    description: { ar: "أداة إدارة الحزم في دبيان", en: "Package management tool in Debian" }, 
+                    explanation: { ar: "أداة منخفضة المستوى لإدارة الحزم في توزيعات دبيان.", en: "Low-level package management tool in Debian distributions." }, 
+                    usage: { ar: "dpkg [خيارات] [حزمة]", en: "dpkg [options] [package]" } 
+                },
+                { 
+                    command: "snap", 
+                    description: { ar: "إدارة حزم snap", en: "Manage snap packages" }, 
+                    explanation: { ar: "يدير حزم snap المعبأة ذاتياً.", en: "Manages self-contained snap packages." }, 
+                    usage: { ar: "snap [خيارات] [أمر] [حزمة]", en: "snap [options] [command] [package]" } 
+                },
+                { 
+                    command: "yum", 
+                    description: { ar: "إدارة الحزم في RHEL/CentOS", en: "Package management in RHEL/CentOS" }, 
+                    explanation: { ar: "أداة إدارة الحزم في توزيعات RHEL وCentOS (قديم).", en: "Package management tool in RHEL and CentOS distributions (older)." }, 
+                    usage: { ar: "yum [خيارات] [أمر] [حزمة]", en: "yum [options] [command] [package]" } 
+                },
+                { 
+                    command: "dnf", 
+                    description: { ar: "إدارة الحزم в Fedora/RHEL8+", en: "Package management in Fedora/RHEL8+" }, 
+                    explanation: { ar: "أداة إدارة الحزم الحديثة في Fedora وRHEL 8 والإصدارات الأحدث.", en: "Modern package management tool in Fedora and RHEL 8+." }, 
+                    usage: { ar: "dnf [خيارات] [أمر] [حزمة]", en: "dnf [options] [command] [package]" } 
+                },
+                { 
+                    command: "rpm", 
+                    description: { ar: "إدارة الحزم في RPM-based", en: "Package management in RPM-based systems" }, 
+                    explanation: { ar: "أداة منخفضة المستوى لإدارة الحزم في التوزيعات المعتمدة على RPM.", en: "Low-level package management tool in RPM-based distributions." }, 
+                    usage: { ar: "rpm [خيارات] [حزمة]", en: "rpm [options] [package]" } 
+                },
+                { 
+                    command: "pacman", 
+                    description: { ar: "إدارة الحزم في أرش لينكس", en: "Package management in Arch Linux" }, 
+                    explanation: { ar: "أداة إدارة الحزم في توزيعة أرش لينكس والتوزيعات المشتقة منها.", en: "Package management tool in Arch Linux and derived distributions." }, 
+                    usage: { ar: "pacman [خيارات] [أمر] [حزمة]", en: "pacman [options] [command] [package]" } 
+                },
+                { 
+                    command: "zypper", 
+                    description: { ar: "إدارة الحزم في openSUSE", en: "Package management in openSUSE" }, 
+                    explanation: { ar: "أداة إدارة الحزم في توزيعة openSUSE.", en: "Package management tool in openSUSE distribution." }, 
+                    usage: { ar: "zypper [خيارات] [أمر] [حزمة]", en: "zypper [options] [command] [package]" } 
+                },
+                { 
+                    command: "emerge", 
+                    description: { ar: "إدارة الحزم في جنتو", en: "Package management in Gentoo" }, 
+                    explanation: { ar: "أداة إدارة الحزم في توزيعة جنتو لينكس.", en: "Package management tool in Gentoo Linux distribution." }, 
+                    usage: { ar: "emerge [خيارات] [حزمة]", en: "emerge [options] [package]" } 
+                },
+                { 
+                    command: "pip", 
+                    description: { ar: "إدارة حزم بايثون", en: "Python package management" }, 
+                    explanation: { ar: "أداة تثبيت وإدارة حزم بايثون.", en: "Tool for installing and managing Python packages." }, 
+                    usage: { ar: "pip [خيارات] [أمر] [حزمة]", en: "pip [options] [command] [package]" } 
+                },
+                { 
+                    command: "npm", 
+                    description: { ar: "إدارة حزم Node.js", en: "Node.js package management" }, 
+                    explanation: { ar: "أداة تثبيت وإدارة حزم Node.js.", en: "Tool for installing and managing Node.js packages." }, 
+                    usage: { ar: "npm [خيارات] [أمر] [حزمة]", en: "npm [options] [command] [package]" } 
+                },
+                { 
+                    command: "gem", 
+                    description: { ar: "إدارة حزم روبي", en: "Ruby package management" }, 
+                    explanation: { ar: "أداة تثبيت وإدارة حزم روبي.", en: "Tool for installing and managing Ruby packages." }, 
+                    usage: { ar: "gem [خيارات] [أمر] [حزمة]", en: "gem [options] [command] [package]" } 
+                },
+                { 
+                    command: "cargo", 
+                    description: { ar: "إدارة حزم Rust", en: "Rust package management" }, 
+                    explanation: { ar: "أداة تثبيت وإدارة حزم Rust.", en: "Tool for installing and managing Rust packages." }, 
+                    usage: { ar: "cargo [خيارات] [أمر] [حزمة]", en: "cargo [options] [command] [package]" } 
+                },
+                { 
+                    command: "flatpak", 
+                    description: { ar: "إدارة حزم Flatpak", en: "Flatpak package management" }, 
+                    explanation: { ar: "يدير حزم Flatpak المعبأة ذاتياً.", en: "Manages self-contained Flatpak packages." }, 
+                    usage: { ar: "flatpak [خيارات] [أمر] [حزمة]", en: "flatpak [options] [command] [package]" } 
+                },
+                { 
+                    command: "apk", 
+                    description: { ar: "إدارة الحزم في Alpine Linux", en: "Package management in Alpine Linux" }, 
+                    explanation: { ar: "أداة إدارة الحزم في توزيعة Alpine Linux.", en: "Package management tool in Alpine Linux distribution." }, 
+                    usage: { ar: "apk [خيارات] [أمر] [حزمة]", en: "apk [options] [command] [package]" } 
+                },
+                { 
+                    command: "brew", 
+                    description: { ar: "إدارة الحزم في macOS/Linux", en: "Package management in macOS/Linux" }, 
+                    explanation: { ar: "أداة إدارة الحزم لنظامي macOS وLinux.", en: "Package management tool for macOS and Linux systems." }, 
+                    usage: { ar: "brew [خيارات] [أمر] [حزمة]", en: "brew [options] [command] [package]" } 
+                },
+                { 
+                    command: "aptitude", 
+                    description: { ar: "واجهة نصية لـ APT", en: "Text interface for APT" }, 
+                    explanation: { ar: "واجهة نصية تفاعلية لأداة APT.", en: "Interactive text interface for APT tool." }, 
+                    usage: { ar: "aptitude [خيارات] [أمر] [حزمة]", en: "aptitude [options] [command] [package]" } 
+                },
+                { 
+                    command: "synaptic", 
+                    description: { ar: "واجهة رسومية لـ APT", en: "Graphical interface for APT" }, 
+                    explanation: { ar: "واجهة رسومية لأداة إدارة الحزم APT.", en: "Graphical interface for APT package management tool." }, 
+                    usage: { ar: "synaptic [خيارات]", en: "synaptic [options]" } 
+                },
+                { 
+                    command: "update-alternatives", 
+                    description: { ar: "إدارة الإصدارات المتعددة", en: "Manage multiple versions" }, 
+                    explanation: { ar: "يدير الإصدارات المتعددة من الأوامر في النظام.", en: "Manages multiple versions of commands in the system." }, 
+                    usage: { ar: "update-alternatives [خيارات] [أمر]", en: "update-alternatives [options] [command]" } 
+                },
+                { 
+                    command: "add-apt-repository", 
+                    description: { ar: "إضافة مستودعات APT", en: "Add APT repositories" }, 
+                    explanation: { ar: "يضيف مستودعات جديدة إلى قائمة مصادر APT.", en: "Adds new repositories to APT sources list." }, 
+                    usage: { ar: "add-apt-repository [المستودع]", en: "add-apt-repository [repository]" } 
+                },
+                { 
+                    command: "apt-key", 
+                    description: { ar: "إدارة مفاتيح APT", en: "Manage APT keys" }, 
+                    explanation: { ar: "يدير مفاتيح GPG لمستودعات APT.", en: "Manages GPG keys for APT repositories." }, 
+                    usage: { ar: "apt-key [خيارات] [أمر]", en: "apt-key [options] [command]" } 
+                },
+                { 
+                    command: "apt-mark", 
+                    description: { ar: "تغيير حالة الحزمة في APT", en: "Change package state in APT" }, 
+                    explanation: { ar: "يغير حالة الحزمة (مثبتة، تلقائية، يدوية، إلخ).", en: "Changes package state (installed, automatic, manual, etc.)." }, 
+                    usage: { ar: "apt-mark [خيارات] [حزمة]", en: "apt-mark [options] [package]" } 
+                },
+                { 
+                    command: "deb", 
+                    description: { ar: "تثبيت حزمة دبيان مباشرة", en: "Install Debian package directly" }, 
+                    explanation: { ar: "يثبت حزمة دبيان (.deb) مباشرة.", en: "Installs a Debian package (.deb) directly." }, 
+                    usage: { ar: "dpkg -i [حزمة.deb]", en: "dpkg -i [package.deb]" } 
+                },
+                { 
+                    command: "rpm -i", 
+                    description: { ar: "تثبيت حزمة RPM مباشرة", en: "Install RPM package directly" }, 
+                    explanation: { ar: "يثبت حزمة RPM (.rpm) مباشرة.", en: "Installs an RPM package (.rpm) directly." }, 
+                    usage: { ar: "rpm -i [حزمة.rpm]", en: "rpm -i [package.rpm]" } 
+                },
+                { 
+                    command: "yum-config-manager", 
+                    description: { ar: "إدارة إعدادات YUM", en: "Manage YUM settings" }, 
+                    explanation: { ar: "يدير إعدادات وتكوينات YUM.", en: "Manages YUM settings and configurations." }, 
+                    usage: { ar: "yum-config-manager [خيارات]", en: "yum-config-manager [options]" } 
+                },
+                { 
+                    command: "dnf config-manager", 
+                    description: { ar: "إدارة إعدادات DNF", en: "Manage DNF settings" }, 
+                    explanation: { ar: "يدير إعدادات وتكوينات DNF.", en: "Manages DNF settings and configurations." }, 
+                    usage: { ar: "dnf config-manager [خيارات]", en: "dnf config-manager [options]" } 
+                },
+                { 
+                    command: "repoquery", 
+                    description: { ar: "استعلام مستودعات YUM/DNF", en: "Query YUM/DNF repositories" }, 
+                    explanation: { ar: "يستعلم عن الحزم في مستودعات YUM/DNF.", en: "Queries packages in YUM/DNF repositories." }, 
+                    usage: { ar: "repoquery [خيارات] [حزمة]", en: "repoquery [options] [package]" } 
+                }
+            ],
+            misc: [
+                { 
+                    command: "echo", 
+                    description: { ar: "عرض نص على الشاشة", en: "Display text on screen" }, 
+                    explanation: { ar: "يعرض نص أو متغير على الشاشة.", en: "Displays text or variable on screen." }, 
+                    usage: { ar: "echo [خيارات] [النص]", en: "echo [options] [text]" } 
+                },
+                { 
+                    command: "printf", 
+                    description: { ar: "عرض نص منسق", en: "Display formatted text" }, 
+                    explanation: { ar: "يعرض نص منسق على الشاشة (بديل متقدم لـ echo).", en: "Displays formatted text on screen (advanced alternative to echo)." }, 
+                    usage: { ar: "printf [التنسيق] [الوسائط]", en: "printf [format] [arguments]" } 
+                },
+                { 
+                    command: "clear", 
+                    description: { ar: "مسح الشاشة", en: "Clear screen" }, 
+                    explanation: { ar: "يمسح محتويات الطرفية.", en: "Clears terminal contents." }, 
+                    usage: { ar: "clear", en: "clear" } 
+                },
+                { 
+                    command: "history", 
+                    description: { ar: "عرض سجل الأوامر", en: "Display command history" }, 
+                    explanation: { ar: "يعرض سجل الأوامر التي تم تنفيذها مسبقاً.", en: "Displays history of previously executed commands." }, 
+                    usage: { ar: "history [خيارات]", en: "history [options]" } 
+                },
+                { 
+                    command: "alias", 
+                    description: { ar: "إنشاء اسم مختصر لأمر", en: "Create command shortcut" }, 
+                    explanation: { ar: "ينشئ اسم مختصر (اسم مستعار) لأمر أو سلسلة أوامر.", en: "Creates a shortcut (alias) for a command or command sequence." }, 
+                    usage: { ar: "alias [الاسم='الأمر']", en: "alias [name='command']" } 
+                },
+                { 
+                    command: "unalias", 
+                    description: { ar: "حذف اسم مختصر", en: "Delete alias" }, 
+                    explanation: { ar: "يحذف اسم مختصر تم إنشاؤه مسبقاً.", en: "Deletes a previously created alias." }, 
+                    usage: { ar: "unalias [الاسم]", en: "unalias [name]" } 
+                },
+                { 
+                    command: "source", 
+                    description: { ar: "تنفيذ أمر من ملف", en: "Execute command from file" }, 
+                    explanation: { ar: "ينفذ أمر من ملف في shell الحالي.", en: "Executes commands from a file in the current shell." }, 
+                    usage: { ar: "source [الملف]", en: "source [file]" } 
+                },
+                { 
+                    command: "exit", 
+                    description: { ar: "خروج من shell", en: "Exit shell" }, 
+                    explanation: { ar: "يغلق shell الحالي أو ينهي جلسة التسجيل.", en: "Closes current shell or ends login session." }, 
+                    usage: { ar: "exit [الرمز]", en: "exit [code]" } 
+                },
+                { 
+                    command: "logout", 
+                    description: { ar: "خروج من shell تسجيل الدخول", en: "Logout from login shell" }, 
+                    explanation: { ar: "يغلق shell تسجيل الدخول.", en: "Closes login shell." }, 
+                    usage: { ar: "logout", en: "logout" } 
+                },
+                { 
+                    command: "shutdown", 
+                    description: { ar: "إيقاف أو إعادة تشغيل النظام", en: "Shutdown or restart system" }, 
+                    explanation: { ar: "يوقف أو يعيد تشغيل النظام.", en: "Shuts down or restarts the system." }, 
+                    usage: { ar: "shutdown [خيارات] [الوقت] [الرسالة]", en: "shutdown [options] [time] [message]" } 
+                },
+                { 
+                    command: "reboot", 
+                    description: { ar: "إعادة تشغيل النظام", en: "Restart system" }, 
+                    explanation: { ar: "يعيد تشغيل النظام.", en: "Restarts the system." }, 
+                    usage: { ar: "reboot [خيارات]", en: "reboot [options]" } 
+                },
+                { 
+                    command: "poweroff", 
+                    description: { ar: "إيقاف النظام وإطفاء الطاقة", en: "Power off system" }, 
+                    explanation: { ar: "يوقف النظام ويطفئ الطاقة.", en: "Shuts down the system and powers it off." }, 
+                    usage: { ar: "poweroff [خيارات]", en: "poweroff [options]" } 
+                },
+                { 
+                    command: "halt", 
+                    description: { ar: "إيقاف النظام", en: "Halt system" }, 
+                    explanation: { ar: "يوقف النظام.", en: "Halts the system." }, 
+                    usage: { ar: "halt [خيارات]", en: "halt [options]" } 
+                },
+                { 
+                    command: "man", 
+                    description: { ar: "عرض الدليل الخاص بالأمر", en: "Display command manual" }, 
+                    explanation: { ar: "يعرض الصفحة الدليلية (manual) لأمر معين.", en: "Displays the manual page for a specific command." }, 
+                    usage: { ar: "man [خيارات] [الأمر]", en: "man [options] [command]" } 
+                },
+                { 
+                    command: "info", 
+                    description: { ar: "عرض معلومات عن الأمر", en: "Display information about command" }, 
+                    explanation: { ar: "يعرض معلومات مفصلة عن الأمر (بديل لـ man).", en: "Displays detailed information about a command (alternative to man)." }, 
+                    usage: { ar: "info [خيارات] [الأمر]", en: "info [options] [command]" } 
+                },
+                { 
+                    command: "whatis", 
+                    description: { ar: "عرض وصف مختصر للأمر", en: "Display brief command description" }, 
+                    explanation: { ar: "يعرض وصفاً مختصراً للأمر من الصفحة الدليلية.", en: "Displays a brief description of a command from the manual page." }, 
+                    usage: { ar: "whatis [الأمر]", en: "whatis [command]" } 
+                },
+                { 
+                    command: "which", 
+                    description: { ar: "إظهار مسار الأمر القابل للتنفيذ", en: "Show path of executable command" }, 
+                    explanation: { ar: "يعرض المسار الكامل للأمر القابل للتنفيذ.", en: "Displays the full path of an executable command." }, 
+                    usage: { ar: "which [الأمر]", en: "which [command]" } 
+                },
+                { 
+                    command: "whereis", 
+                    description: { ar: "تحديد موقع الأمر وملف المصدر والدليل", en: "Locate command, source file, and manual" }, 
+                    explanation: { ar: "يعثر على موقع الأمر، ملف المصدر، والصفحة الدليلية.", en: "Locates the command, source file, and manual page." }, 
+                    usage: { ar: "whereis [خيارات] [الأمر]", en: "whereis [options] [command]" } 
+                },
+                { 
+                    command: "type", 
+                    description: { ar: "تحديد نوع الأمر", en: "Determine command type" }, 
+                    explanation: { ar: "يحدد كيف سيتم تفسير الأمر (مضمن، دالة، أمر خارجي، إلخ).", en: "Determines how a command will be interpreted (built-in, function, external, etc.)." }, 
+                    usage: { ar: "type [الأمر]", en: "type [command]" } 
+                },
+                { 
+                    command: "help", 
+                    description: { ar: "عرض مساعدة للأوامر المضمنة", en: "Display help for built-in commands" }, 
+                    explanation: { ar: "يعرض مساعدة للأوامر المضمنة في shell.", en: "Displays help for shell built-in commands." }, 
+                    usage: { ar: "help [الأمر]", en: "help [command]" } 
+                },
+                { 
+                    command: "yes", 
+                    description: { ar: "طباعة نص متكرر", en: "Print repeated text" }, 
+                    explanation: { ar: "يطبع نص معين بشكل متكرر إلى ما لا نهاية.", en: "Prints specified text repeatedly indefinitely." }, 
+                    usage: { ar: "yes [النص]", en: "yes [text]" } 
+                },
+                { 
+                    command: "seq", 
+                    description: { ar: "إنشاء سلسلة من الأرقام", en: "Generate sequence of numbers" }, 
+                    explanation: { ar: "ينشئ سلسلة من الأرقام.", en: "Generates a sequence of numbers." }, 
+                    usage: { ar: "seq [خيارات] [الأول] [الزيادة] [الأخير]", en: "seq [options] [first] [increment] [last]" } 
+                },
+                { 
+                    command: "factor", 
+                    description: { ar: "تحليل عدد إلى عوامله الأولية", en: "Factor number into primes" }, 
+                    explanation: { ar: "يحلل عدد إلى عوامله الأولية.", en: "Factors a number into its prime factors." }, 
+                    usage: { ar: "factor [العدد]", en: "factor [number]" } 
+                },
+                { 
+                    command: "bc", 
+                    description: { ar: "آلة حاسبة", en: "Calculator" }, 
+                    explanation: { ar: "آلة حاسبة من سطر الأوامر.", en: "Command-line calculator." }, 
+                    usage: { ar: "bc [خيارات] [الملف]", en: "bc [options] [file]" } 
+                },
+                { 
+                    command: "dc", 
+                    description: { ar: "آلة حاسبة بصيغة Polish العكسية", en: "Calculator using reverse Polish notation" }, 
+                    explanation: { ar: "آلة حاسبة تستخدم صيغة Polish العكسية.", en: "Calculator using reverse Polish notation." }, 
+                    usage: { ar: "dc [خيارات] [الملف]", en: "dc [options] [file]" } 
+                },
+                { 
+                    command: "cal", 
+                    description: { ar: "عرض التقويم", en: "Display calendar" }, 
+                    explanation: { ar: "يعرض تقويم لشهر أو سنة معينة.", en: "Displays calendar for a specific month or year." }, 
+                    usage: { ar: "cal [خيارات] [[شهر] سنة]", en: "cal [options] [[month] year]" } 
+                },
+                { 
+                    command: "date", 
+                    description: { ar: "عرض أو تعيين التاريخ والوقت", en: "Display or set date and time" }, 
+                    explanation: { ar: "يعرض أو يغير التاريخ والوقت للنظام.", en: "Displays or changes system date and time." }, 
+                    usage: { ar: "date [خيارات] [+التنسيق]", en: "date [options] [+format]" } 
+                },
+                { 
+                    command: "time", 
+                    description: { ar: "قياس وقت تنفيذ الأمر", en: "Measure command execution time" }, 
+                    explanation: { ar: "يقيس الوقت الذي يستغرقه تنفيذ أمر معين.", en: "Measures the time taken to execute a specific command." }, 
+                    usage: { ar: "time [الأمر]", en: "time [command]" } 
+                },
+                { 
+                    command: "timeout", 
+                    description: { ar: "تشغيل أمر مع وقت محدد", en: "Run command with time limit" }, 
+                    explanation: { ar: "يشغل أمر معين وينهيه بعد وقت محدد.", en: "Runs a specific command and terminates it after a specified time." }, 
+                    usage: { ar: "timeout [الوقت] [الأمر]", en: "timeout [time] [command]" } 
+                }
+            ]
+        };
+
+        // عناصر DOM
+        const themeToggle = document.getElementById('themeToggle');
+        const languageToggle = document.getElementById('languageToggle');
+        const backToTop = document.getElementById('backToTop');
+        const commandsContainer = document.getElementById('commandsContainer');
+        const commandSearch = document.getElementById('commandSearch');
+        const searchBtn = document.getElementById('searchBtn');
+        const categoryFilter = document.getElementById('categoryFilter');
+        const sortFilter = document.getElementById('sortFilter');
+        const searchResults = document.getElementById('searchResults');
+        const categoryElements = document.querySelectorAll('.category');
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navLinks = document.querySelector('.nav-links');
+        const contactForm = document.getElementById('contactForm');
+
+        // اللغة الحالية
+        let currentLanguage = 'ar';
+
+        // تغيير اللغة
+        function setLanguage(lang) {
+            currentLanguage = lang;
+            document.documentElement.lang = lang;
+            document.body.dir = lang === 'ar' ? 'rtl' : 'ltr';
+            
+            // تحديث جميع النصوص
+            document.querySelectorAll('[data-translate]').forEach(element => {
+                const key = element.getAttribute('data-translate');
+                if (translations[lang][key]) {
+                    element.textContent = translations[lang][key];
+                }
+            });
+            
+            // تحديث عناصر select
+            updateSelectOptions();
+            
+            // إعادة عرض الأوامر لتحديث النصوص
+            displayCommands(categoryFilter.value, commandSearch.value);
+            
+            // حفظ اللغة المفضلة
+            localStorage.setItem('language', lang);
+        }
+
+        // تحديث خيارات select
+        function updateSelectOptions() {
+            // تحديث خيارات التصنيف
+            const categoryOptions = categoryFilter.querySelectorAll('option');
+            categoryOptions.forEach(option => {
+                const key = option.getAttribute('data-translate');
+                if (key && translations[currentLanguage][key]) {
+                    option.textContent = translations[currentLanguage][key];
+                }
+            });
+            
+            // تحديث خيارات الترتيب
+            const sortOptions = sortFilter.querySelectorAll('option');
+            sortOptions.forEach(option => {
+                const key = option.getAttribute('data-translate');
+                if (key && translations[currentLanguage][key]) {
+                    option.textContent = translations[currentLanguage][key];
+                }
+            });
+        }
+
+        // تغيير الوضع بين النهاري والليلي
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('dark-mode');
+            if (document.body.classList.contains('dark-mode')) {
+                themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+                localStorage.setItem('theme', 'dark');
+            } else {
+                themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+                localStorage.setItem('theme', 'light');
+            }
+        });
+
+        // تغيير اللغة
+        languageToggle.addEventListener('click', () => {
+            const newLang = currentLanguage === 'ar' ? 'en' : 'ar';
+            setLanguage(newLang);
+        });
+
+        // تحميل tema من localStorage
+        if (localStorage.getItem('theme') === 'dark') {
+            document.body.classList.add('dark-mode');
+            themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+        }
+
+        // تحميل اللغة من localStorage
+        const savedLanguage = localStorage.getItem('language');
+        if (savedLanguage) {
+            setLanguage(savedLanguage);
+        }
+
+        // زر العودة إلى الأعلى
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                backToTop.classList.add('show');
+            } else {
+                backToTop.classList.remove('show');
+            }
+        });
+
+        backToTop.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // القائمة المتنقلة
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // إغلاق القائمة عند النقر على رابط
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // عرض الأوامر
+        function displayCommands(category = 'all', searchTerm = '') {
+            commandsContainer.innerHTML = '';
+            let commandsToShow = [];
+            let count = 0;
+
+            if (category === 'all') {
+                for (const cat in commandsData) {
+                    commandsToShow = commandsToShow.concat(commandsData[cat].map(cmd => ({ ...cmd, category: cat })));
+                }
+            } else {
+                commandsToShow = commandsData[category].map(cmd => ({ ...cmd, category: category }));
+            }
+
+            // البحث
+            if (searchTerm) {
+                const lowerSearchTerm = searchTerm.toLowerCase();
+                commandsToShow = commandsToShow.filter(cmd => 
+                    cmd.command.toLowerCase().includes(lowerSearchTerm) || 
+                    cmd.description[currentLanguage].toLowerCase().includes(lowerSearchTerm) ||
+                    cmd.explanation[currentLanguage].toLowerCase().includes(lowerSearchTerm) ||
+                    cmd.usage[currentLanguage].toLowerCase().includes(lowerSearchTerm)
+                );
+            }
+
+            // الترتيب
+            if (sortFilter.value === 'name') {
+                commandsToShow.sort((a, b) => a.command.localeCompare(b.command));
+            } else if (sortFilter.value === 'category') {
+                commandsToShow.sort((a, b) => a.category.localeCompare(b.category));
+            }
+
+            count = commandsToShow.length;
+
+            if (count === 0) {
+                commandsContainer.innerHTML = `<div class="no-results">${translations[currentLanguage].no_results}</div>`;
+            } else {
+                let currentCategory = '';
+                commandsToShow.forEach(cmd => {
+                    if (sortFilter.value === 'category' && cmd.category !== currentCategory) {
+                        currentCategory = cmd.category;
+                        const categoryTitle = document.createElement('h3');
+                        categoryTitle.className = 'category-title';
+                        
+                        // تعيين الأيقونة بناءً على الفئة
+                        let iconClass = '';
+                        switch(currentCategory) {
+                            case 'files': iconClass = 'fas fa-folder'; break;
+                            case 'content': iconClass = 'fas fa-file-alt'; break;
+                            case 'users': iconClass = 'fas fa-users'; break;
+                            case 'processes': iconClass = 'fas fa-tasks'; break;
+                            case 'system': iconClass = 'fas fa-server'; break;
+                            case 'network': iconClass = 'fas fa-network-wired'; break;
+                            case 'search': iconClass = 'fas fa-search'; break;
+                            case 'compression': iconClass = 'fas fa-file-archive'; break;
+                            case 'packages': iconClass = 'fas fa-cube'; break;
+                            case 'misc': iconClass = 'fas fa-star'; break;
+                        }
+                        
+                        const categoryName = translations[currentLanguage][`category_${currentCategory}`];
+                        categoryTitle.innerHTML = `<i class="${iconClass}"></i> ${categoryName}`;
+                        commandsContainer.appendChild(categoryTitle);
+                    }
+
+                    const commandCard = document.createElement('div');
+                    commandCard.className = 'command-card';
+                    
+                    // تعيين الأيقونة بناءً على الفئة
+                    let iconClass = '';
+                    switch(cmd.category) {
+                        case 'files': iconClass = 'fas fa-folder'; break;
+                        case 'content': iconClass = 'fas fa-file-alt'; break;
+                        case 'users': iconClass = 'fas fa-users'; break;
+                        case 'processes': iconClass = 'fas fa-tasks'; break;
+                        case 'system': iconClass = 'fas fa-server'; break;
+                        case 'network': iconClass = 'fas fa-network-wired'; break;
+                        case 'search': iconClass = 'fas fa-search'; break;
+                        case 'compression': iconClass = 'fas fa-file-archive'; break;
+                        case 'packages': iconClass = 'fas fa-cube'; break;
+                        case 'misc': iconClass = 'fas fa-star'; break;
+                    }
+
+                    commandCard.innerHTML = `
+                        <div class="command-header">
+                            <div class="command-title">${cmd.command}</div>
+                            <div class="command-icon"><i class="${iconClass}"></i></div>
+                        </div>
+                        <div class="command">
+                            <div class="command-text">${cmd.command}</div>
+                            <button class="copy-btn" data-command="${cmd.command}">${translations[currentLanguage].copy}</button>
+                            <div class="command-tooltip">${cmd.usage[currentLanguage]}</div>
+                        </div>
+                        <div class="command-desc">
+                            <p><strong>${cmd.description[currentLanguage]}</strong></p>
+                            <p>${cmd.explanation[currentLanguage]}</p>
+                        </div>
+                    `;
+                    commandsContainer.appendChild(commandCard);
+                });
+            }
+
+            const viewAllText = translations[currentLanguage].view_all;
+            const commandsCountText = translations[currentLanguage].commands_count;
+            searchResults.textContent = `${viewAllText} ${count} ${commandsCountText}`;
+            
+            // إضافة مستمعين لأزرار النسخ
+            document.querySelectorAll('.copy-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const command = e.target.getAttribute('data-command');
+                    navigator.clipboard.writeText(command).then(() => {
+                        const originalText = e.target.textContent;
+                        e.target.textContent = translations[currentLanguage].copied;
+                        e.target.classList.add('copied');
+                        setTimeout(() => {
+                            e.target.textContent = originalText;
+                            e.target.classList.remove('copied');
+                        }, 2000);
+                    });
+                });
+            });
+        }
+
+        // الحصول على العدد الكلي للأوامر
+        function getTotalCommands() {
+            let total = 0;
+            for (const category in commandsData) {
+                total += commandsData[category].length;
+            }
+            return total;
+        }
+
+        // البحث والتصفية
+        searchBtn.addEventListener('click', () => {
+            performSearch();
+        });
+
+        commandSearch.addEventListener('keyup', (e) => {
+            if (e.key === 'Enter') {
+                performSearch();
+            }
+        });
+
+        categoryFilter.addEventListener('change', () => {
+            performSearch();
+        });
+
+        sortFilter.addEventListener('change', () => {
+            performSearch();
+        });
+
+        function performSearch() {
+            const searchTerm = commandSearch.value;
+            const category = categoryFilter.value;
+            displayCommands(category, searchTerm);
+        }
+
+        // النقر على الفئات
+        categoryElements.forEach(category => {
+            category.addEventListener('click', () => {
+                const categoryName = category.getAttribute('data-category');
+                categoryFilter.value = categoryName;
+                commandSearch.value = '';
+                displayCommands(categoryName);
+                
+                // التمرير إلى قسم الأوامر
+                document.getElementById('commands').scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+
+        // إرسال نموذج الاتصال
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert(currentLanguage === 'ar' ? 'شكراً لك على رسالتك! سيتم الرد عليك في أقرب وقت ممكن.' : 'Thank you for your message! We will get back to you as soon as possible.');
+            contactForm.reset();
+        });
+
+        // تهيئة الصفحة
+        document.addEventListener('DOMContentLoaded', () => {
+            displayCommands();
+            
+            // إضافة تأثيرات للعناصر عند التمرير
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.1
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = 1;
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+            
+            // مراقبة العناصر لإضافة تأثيرات التمرير
+            document.querySelectorAll('.category, .command-card, .about, .contact, .video-tutorial').forEach(el => {
+                el.style.opacity = 0;
+                el.style.transform = 'translateY(20px)';
+                el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                observer.observe(el);
+            });
+        });
+    </script>
+</body>
+</html>
